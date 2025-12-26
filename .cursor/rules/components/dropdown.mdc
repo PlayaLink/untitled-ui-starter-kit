@@ -1,0 +1,184 @@
+---
+---
+
+# Dropdown Component
+
+Detailed Figma-to-React mapping for the Untitled UI Dropdown component.
+
+## Import
+
+```tsx
+import { Dropdown } from '@/components/untitled-ui';
+```
+
+Source: `components/untitled-ui/application/dropdown.tsx`
+
+## Component Parts
+
+The Dropdown uses a compound component pattern:
+
+```tsx
+Dropdown.Root       // MenuTrigger - wraps trigger and popover
+Dropdown.Popover    // Positioned popover container
+Dropdown.Menu       // Menu list container
+Dropdown.Section    // Groups items with optional header
+Dropdown.SectionHeader  // Header text for a section
+Dropdown.Item       // Individual menu item
+Dropdown.Separator  // Divider line between items
+Dropdown.DotsButton // Pre-styled dots icon trigger button
+```
+
+## Props API
+
+```tsx
+// Dropdown.Item props
+interface DropdownItemProps {
+  id?: string;
+  label?: string;  // Item text
+  addon?: string;  // Right-side text (e.g., keyboard shortcut)
+  icon?: FC<{ className?: string }>;  // Leading icon
+  isDisabled?: boolean;
+  unstyled?: boolean;  // Remove all styling
+  onAction?: () => void;
+  children?: ReactNode;
+}
+```
+
+## Figma → React Mapping
+
+### Type (Trigger Style)
+| Figma `Type` | React |
+|--------------|-------|
+| `Icon` | Use `Dropdown.DotsButton` |
+| `Button` | Use custom `<Button>` as trigger |
+| `Avatar` | Use `<Avatar>` as trigger |
+| `Avatar group` | Use avatar group as trigger |
+
+### Open State
+| Figma `Open` | React |
+|--------------|-------|
+| `True` | Menu is expanded (controlled by user interaction) |
+| `False` | Menu is collapsed |
+
+### Item Properties
+| Figma | React |
+|-------|-------|
+| `Icon=True` | `icon={IconComponent}` |
+| `Checkbox=True` | Use selection mode on Menu |
+| `Divider=True` | Add `<Dropdown.Separator />` after item |
+
+## Usage Examples
+
+### Basic with Dots Button
+```tsx
+import { Dropdown } from '@/components/untitled-ui';
+import { Settings01, User01, LogOut01 } from '@untitledui/icons';
+
+<Dropdown.Root>
+  <Dropdown.DotsButton />
+  <Dropdown.Popover>
+    <Dropdown.Menu>
+      <Dropdown.Item label="Settings" icon={Settings01} />
+      <Dropdown.Item label="Profile" icon={User01} />
+      <Dropdown.Separator />
+      <Dropdown.Item label="Log out" icon={LogOut01} />
+    </Dropdown.Menu>
+  </Dropdown.Popover>
+</Dropdown.Root>
+```
+
+### With Custom Button Trigger
+```tsx
+import { Button } from '@/components/untitled-ui';
+import { ChevronDown } from '@untitledui/icons';
+
+<Dropdown.Root>
+  <Button iconTrailing={ChevronDown}>Options</Button>
+  <Dropdown.Popover>
+    <Dropdown.Menu>
+      <Dropdown.Item label="Edit" />
+      <Dropdown.Item label="Duplicate" />
+      <Dropdown.Item label="Delete" />
+    </Dropdown.Menu>
+  </Dropdown.Popover>
+</Dropdown.Root>
+```
+
+### With Sections
+```tsx
+<Dropdown.Root>
+  <Dropdown.DotsButton />
+  <Dropdown.Popover>
+    <Dropdown.Menu>
+      <Dropdown.Section>
+        <Dropdown.SectionHeader>Account</Dropdown.SectionHeader>
+        <Dropdown.Item label="Profile" icon={User01} />
+        <Dropdown.Item label="Settings" icon={Settings01} />
+      </Dropdown.Section>
+      <Dropdown.Separator />
+      <Dropdown.Section>
+        <Dropdown.SectionHeader>Actions</Dropdown.SectionHeader>
+        <Dropdown.Item label="Log out" icon={LogOut01} />
+      </Dropdown.Section>
+    </Dropdown.Menu>
+  </Dropdown.Popover>
+</Dropdown.Root>
+```
+
+### With Keyboard Shortcuts
+```tsx
+<Dropdown.Menu>
+  <Dropdown.Item label="Cut" addon="⌘X" />
+  <Dropdown.Item label="Copy" addon="⌘C" />
+  <Dropdown.Item label="Paste" addon="⌘V" />
+</Dropdown.Menu>
+```
+
+### With Disabled Item
+```tsx
+<Dropdown.Menu>
+  <Dropdown.Item label="Edit" />
+  <Dropdown.Item label="Delete" isDisabled />
+</Dropdown.Menu>
+```
+
+### With Avatar Trigger
+```tsx
+import { Avatar } from '@/components/untitled-ui';
+
+<Dropdown.Root>
+  <Avatar src="/user.jpg" size="md" />
+  <Dropdown.Popover>
+    <Dropdown.Menu>
+      <Dropdown.Item label="View profile" />
+      <Dropdown.Item label="Settings" />
+      <Dropdown.Separator />
+      <Dropdown.Item label="Sign out" />
+    </Dropdown.Menu>
+  </Dropdown.Popover>
+</Dropdown.Root>
+```
+
+## Figma Data Example
+
+```json
+{
+  "name": "Dropdown",
+  "componentProperties": {
+    "Type": { "value": "Icon" },
+    "Open": { "value": "True" }
+  }
+}
+```
+
+Becomes:
+```tsx
+<Dropdown.Root>
+  <Dropdown.DotsButton />
+  <Dropdown.Popover>
+    <Dropdown.Menu>
+      {/* Items from Figma children */}
+    </Dropdown.Menu>
+  </Dropdown.Popover>
+</Dropdown.Root>
+```

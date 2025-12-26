@@ -41,3 +41,6 @@ export { ButtonGroup, ButtonGroupItem } from './base/button-group';
 // Tags
 export { TagGroup, TagList, Tag } from './base/tags/tags';
 export type { TagItem } from './base/tags/tags';
+
+// Dropdown
+export { Dropdown } from './application/dropdown';
