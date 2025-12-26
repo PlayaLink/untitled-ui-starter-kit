@@ -12,7 +12,7 @@ This project uses the Untitled UI design system with Figma integration via MCP.
 - **Pure components**: `components/untitled-ui/` (CLI-installed, don't modify)
 - **Custom components**: `components/app/` (app-specific, yours to edit)
 - **Icons**: `@untitledui/icons`
-- **CLI**: `npx untitledui@latest add [component] -o`
+- **CLI**: `npx untitledui@latest add [component] -p components/untitled-ui/base -o`
 - **Auth**: `~/.untitledui/config.json` (user has paid license)
 
 ---
@@ -60,15 +60,21 @@ Then ask: "Want me to install the missing components?"
 ## Step 3: Install Missing Components
 
 ```bash
-# Standard install
-npx untitledui@latest add [component-name] -o
+# Base components (buttons, inputs, badges, avatars, etc.)
+npx untitledui@latest add [component-name] -p components/untitled-ui/base -o
+
+# Application components (tabs, tables, modals, etc.)
+npx untitledui@latest add [component-name] -p components/untitled-ui/application -o
+
+# Marketing components (hero, pricing, footer, etc.)
+npx untitledui@latest add [component-name] -p components/untitled-ui/marketing -o
 
 # If "No components found" error (PRO component):
 npx untitledui@latest login
 # Then retry install
 ```
 
-Components install to `components/untitled-ui/[type]/[component-name]/` where type is `base`, `application`, or `marketing`.
+The `-p` flag specifies the install path. The `-o` flag overwrites existing files.
 
 ## Step 4: Build the Code
 
