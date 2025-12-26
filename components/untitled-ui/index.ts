@@ -43,4 +43,4 @@ export { TagGroup, TagList, Tag } from './base/tags/tags';
 export type { TagItem } from './base/tags/tags';
 
 // Dropdown
-export { Dropdown } from './application/dropdown';
+export { Dropdown } from './base/dropdown';

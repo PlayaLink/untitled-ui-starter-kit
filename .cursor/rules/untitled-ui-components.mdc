@@ -277,7 +277,7 @@ Dark mode is configured in `/theme.css` via `.dark-mode` class. Semantic tokens 
 | Pagination | `pagination` | application |
 | Breadcrumbs | `breadcrumbs` | application |
 | Modal | `modal` | application |
-| Dropdown menu | `dropdown-menu` | application |
+| Dropdown | `dropdown` | base |
 | Featured icon | `featured-icon` | base |
 
 ## Application-Level Components (No CLI)

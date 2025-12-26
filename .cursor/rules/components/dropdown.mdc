@@ -11,7 +11,7 @@ Detailed Figma-to-React mapping for the Untitled UI Dropdown component.
 import { Dropdown } from '@/components/untitled-ui';
 ```
 
-Source: `components/untitled-ui/application/dropdown.tsx`
+Source: `components/untitled-ui/base/dropdown.tsx`
 
 ## Component Parts
 
