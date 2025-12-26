@@ -1,0 +1,192 @@
+---
+---
+
+# Tag Component
+
+Detailed Figma-to-React mapping for the Untitled UI Tag component.
+
+## Import
+
+```tsx
+import { TagGroup, TagList, Tag } from '@/components/untitled-ui';
+import type { TagItem } from '@/components/untitled-ui';
+```
+
+Source: `components/untitled-ui/base/tags/tags.tsx`
+
+## Props API
+
+```tsx
+interface TagGroupProps {
+  label: string;  // Required for accessibility
+  size?: 'sm' | 'md' | 'lg';  // default: "sm"
+  selectionMode?: 'none' | 'single' | 'multiple';  // default: "none"
+  selectedKeys?: Set<string>;
+  defaultSelectedKeys?: Set<string>;
+  onSelectionChange?: (keys: Set<string>) => void;
+  children: ReactNode;
+}
+
+interface TagProps {
+  id?: string;
+  avatarSrc?: string;  // Shows avatar icon
+  avatarContrastBorder?: boolean;
+  dot?: boolean;  // Shows dot indicator
+  dotClassName?: string;  // Custom dot color
+  count?: number;  // Shows count badge
+  isDisabled?: boolean;
+  onClose?: (id: string) => void;  // Shows X close button
+  children: ReactNode;  // Tag label
+}
+
+interface TagItem {
+  id: string;
+  label: string;
+  count?: number;
+  avatarSrc?: string;
+  avatarContrastBorder?: boolean;
+  dot?: boolean;
+  dotClassName?: string;
+  isDisabled?: boolean;
+  onClose?: (id: string) => void;
+}
+```
+
+## Figma → React Mapping
+
+### Size
+| Figma `Size` | React |
+|--------------|-------|
+| `sm` | `size="sm"` (default) |
+| `md` | `size="md"` |
+| `lg` | `size="lg"` |
+
+### Icon
+| Figma `Icon` | React |
+|--------------|-------|
+| `False` | No icon prop |
+| `Dot` | `dot={true}` |
+| `Country` | Use `avatarSrc` with flag image |
+| `Avatar` | `avatarSrc="..."` |
+
+### Action
+| Figma `Action` | React |
+|----------------|-------|
+| `Text only` | No action prop |
+| `X close` | `onClose={(id) => ...}` |
+| `Count` | `count={5}` |
+
+### Checkbox
+| Figma `Checkbox` | React |
+|------------------|-------|
+| `False` | `selectionMode="none"` (default) |
+| `True` | `selectionMode="single"` or `"multiple"` |
+
+## Usage Examples
+
+### Basic Tags
+```tsx
+<TagGroup label="Tags" size="sm">
+  <TagList>
+    <Tag id="design">Design</Tag>
+    <Tag id="product">Product</Tag>
+    <Tag id="engineering">Engineering</Tag>
+  </TagList>
+</TagGroup>
+```
+
+### With Close Button
+```tsx
+const [tags, setTags] = useState(['React', 'TypeScript', 'Tailwind']);
+
+<TagGroup label="Skills">
+  <TagList>
+    {tags.map(tag => (
+      <Tag
+        key={tag}
+        id={tag}
+        onClose={(id) => setTags(tags.filter(t => t !== id))}
+      >
+        {tag}
+      </Tag>
+    ))}
+  </TagList>
+</TagGroup>
+```
+
+### With Count
+```tsx
+<TagGroup label="Categories" size="md">
+  <TagList>
+    <Tag id="inbox" count={12}>Inbox</Tag>
+    <Tag id="sent" count={5}>Sent</Tag>
+    <Tag id="drafts" count={3}>Drafts</Tag>
+  </TagList>
+</TagGroup>
+```
+
+### With Dot Indicator
+```tsx
+<TagGroup label="Status">
+  <TagList>
+    <Tag id="active" dot dotClassName="text-success-500">Active</Tag>
+    <Tag id="pending" dot dotClassName="text-warning-500">Pending</Tag>
+    <Tag id="error" dot dotClassName="text-error-500">Error</Tag>
+  </TagList>
+</TagGroup>
+```
+
+### With Avatar
+```tsx
+<TagGroup label="Team members" size="lg">
+  <TagList>
+    <Tag id="john" avatarSrc="/john.jpg">John Doe</Tag>
+    <Tag id="jane" avatarSrc="/jane.jpg">Jane Smith</Tag>
+  </TagList>
+</TagGroup>
+```
+
+### Selectable Tags (with Checkbox)
+```tsx
+const [selected, setSelected] = useState(new Set(['react']));
+
+<TagGroup
+  label="Technologies"
+  selectionMode="multiple"
+  selectedKeys={selected}
+  onSelectionChange={setSelected}
+>
+  <TagList>
+    <Tag id="react">React</Tag>
+    <Tag id="vue">Vue</Tag>
+    <Tag id="angular">Angular</Tag>
+  </TagList>
+</TagGroup>
+```
+
+## Figma Data Example
+
+```json
+{
+  "componentProperties": {
+    "Size": { "value": "md" },
+    "Icon": { "value": "Dot" },
+    "Action": { "value": "X close" },
+    "Checkbox": { "value": "False" }
+  },
+  "children": [
+    { "name": "Text", "characters": "Label" }
+  ]
+}
+```
+
+Becomes:
+```tsx
+<TagGroup label="Tags" size="md">
+  <TagList>
+    <Tag id="label" dot onClose={(id) => handleRemove(id)}>
+      Label
+    </Tag>
+  </TagList>
+</TagGroup>
+```
