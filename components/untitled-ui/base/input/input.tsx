@@ -6,7 +6,7 @@ import type { InputProps as AriaInputProps, TextFieldProps as AriaTextFieldProps
 import { Group as AriaGroup, Input as AriaInput, TextField as AriaTextField } from "react-aria-components";
 import { HintText } from "@/components/untitled-ui/base/input/hint-text";
 import { Label } from "@/components/untitled-ui/base/input/label";
-import { Tooltip, TooltipTrigger } from "@/components/untitled-ui/base/tooltip/tooltip";
+import { Tooltip, TooltipTrigger } from "@/components/untitled-ui/base/tooltip";
 import { cx, sortCx } from "@/utils/cx";
 
 export interface InputBaseProps extends TextFieldProps {

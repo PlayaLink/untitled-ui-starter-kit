@@ -3,7 +3,7 @@
 import type { RadioGroupProps } from "react-aria-components";
 import { Label as AriaLabel, Radio as AriaRadio, RadioGroup as AriaRadioGroup, Text as AriaText } from "react-aria-components";
 import { Avatar as AvatarComponent } from "@/components/untitled-ui/base/avatar/avatar";
-import { CheckboxBase } from "@/components/untitled-ui/base/checkbox/checkbox";
+import { CheckboxBase } from "@/components/untitled-ui/base/checkbox";
 import { cx } from "@/utils/cx";
 
 interface AvatarItemType {

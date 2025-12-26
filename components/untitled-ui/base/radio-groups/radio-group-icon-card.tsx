@@ -4,8 +4,8 @@ import type { FC, ReactNode } from "react";
 import type { RadioGroupProps } from "react-aria-components";
 import { Radio as AriaRadio, RadioGroup as AriaRadioGroup } from "react-aria-components";
 import { BadgeWithDot } from "@/components/untitled-ui/base/badges/badges";
-import { CheckboxBase } from "@/components/untitled-ui/base/checkbox/checkbox";
-import { FeaturedIcon } from "@/components/untitled-ui/base/featured-icon/featured-icon";
+import { CheckboxBase } from "@/components/untitled-ui/base/checkbox";
+import { FeaturedIcon } from "@/components/untitled-ui/base/featured-icon";
 import { cx } from "@/utils/cx";
 
 type IconCardItemType = {

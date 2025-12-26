@@ -10,8 +10,8 @@
  */
 
 // Export components as they are added
-export { Button } from './base/buttons/button';
-export type { ButtonProps, Props as ButtonPropsUnion } from './base/buttons/button';
+export { Button } from './base/button';
+export type { ButtonProps, Props as ButtonPropsUnion } from './base/button';
 
 // RadioGroup components - each Type variant is a separate component
 export * as RadioGroup from './base/radio-groups/radio-groups';
@@ -33,7 +33,7 @@ export { BreadcrumbItem } from './application/breadcrumbs/breadcrumb-item';
 export { Input, InputBase, TextField } from './base/input/input';
 
 // Featured Icon
-export { FeaturedIcon } from './base/featured-icon/featured-icon';
+export { FeaturedIcon } from './base/featured-icon';
 
 // Button Group
 export { ButtonGroup, ButtonGroupItem } from './base/button-group';

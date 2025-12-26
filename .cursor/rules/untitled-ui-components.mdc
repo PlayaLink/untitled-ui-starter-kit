@@ -351,7 +351,22 @@ For icon name mappings, see:
 ```
 components/
 ├── untitled-ui/          # PURE - CLI-installed, never manually edit
-│   ├── base/             # Primitive components (Button, Input, Badge, Avatar, etc.)
+│   ├── base/             # Primitive components
+│   │   ├── button.tsx              # Single-file component (no directory)
+│   │   ├── checkbox.tsx            # Single-file component
+│   │   ├── tooltip.tsx             # Single-file component
+│   │   ├── featured-icon.tsx       # Single-file component
+│   │   ├── button-group.tsx        # Single-file component
+│   │   ├── input/                  # Multi-file component (has directory)
+│   │   │   ├── input.tsx
+│   │   │   ├── label.tsx
+│   │   │   └── hint-text.tsx
+│   │   ├── radio-groups/           # Multi-file component
+│   │   │   ├── radio-group-radio-button.tsx
+│   │   │   └── ...
+│   │   └── avatar/                 # Multi-file component
+│   │       ├── avatar.tsx
+│   │       └── base-components/
 │   ├── application/      # App UI components (Tabs, Breadcrumbs, Table, Modal, etc.)
 │   ├── marketing/        # Marketing page components (Hero, Pricing, Footer, etc.)
 │   └── index.ts          # Re-exports all components
@@ -360,6 +375,18 @@ components/
     ├── index.ts          # Re-exports
     └── [component].tsx   # Your components
 ```
+
+## File Structure Rules
+
+**IMPORTANT:** When installing or creating components:
+
+| Scenario | File Structure | Example |
+|----------|----------------|---------|
+| Single file component | `base/[component].tsx` | `base/button.tsx` |
+| Multi-file component | `base/[component]/` | `base/input/input.tsx` |
+
+- **Single file** = No subdirectory needed, place directly in `base/`
+- **Multiple files** = Create a directory to contain related files
 
 ## Untitled UI Component Types
 

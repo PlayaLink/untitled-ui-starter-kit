@@ -3,8 +3,8 @@
 import type { FC } from "react";
 import type { RadioGroupProps } from "react-aria-components";
 import { Label as AriaLabel, Radio as AriaRadio, RadioGroup as AriaRadioGroup, Text as AriaText } from "react-aria-components";
-import { CheckboxBase } from "@/components/untitled-ui/base/checkbox/checkbox";
-import { FeaturedIcon } from "@/components/untitled-ui/base/featured-icon/featured-icon";
+import { CheckboxBase } from "@/components/untitled-ui/base/checkbox";
+import { FeaturedIcon } from "@/components/untitled-ui/base/featured-icon";
 import { cx } from "@/utils/cx";
 
 type RadioGroupItemType = {

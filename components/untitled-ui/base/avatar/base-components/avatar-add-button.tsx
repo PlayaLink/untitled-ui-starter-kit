@@ -2,7 +2,7 @@
 
 import { Plus } from "@untitledui/icons";
 import type { ButtonProps as AriaButtonProps } from "react-aria-components";
-import { Tooltip as AriaTooltip, TooltipTrigger as AriaTooltipTrigger } from "@/components/untitled-ui/base/tooltip/tooltip";
+import { Tooltip as AriaTooltip, TooltipTrigger as AriaTooltipTrigger } from "@/components/untitled-ui/base/tooltip";
 import { cx } from "@/utils/cx";
 
 const sizes = {

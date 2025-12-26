@@ -3,8 +3,8 @@
 import type { ReactNode } from "react";
 import type { RadioGroupProps } from "react-aria-components";
 import { Label as AriaLabel, Radio as AriaRadio, RadioGroup as AriaRadioGroup, Text as AriaText } from "react-aria-components";
-import { Button } from "@/components/untitled-ui/base/buttons/button";
-import { CheckboxBase } from "@/components/untitled-ui/base/checkbox/checkbox";
+import { Button } from "@/components/untitled-ui/base/button";
+import { CheckboxBase } from "@/components/untitled-ui/base/checkbox";
 import { cx } from "@/utils/cx";
 
 interface PaymentCardItemType {
