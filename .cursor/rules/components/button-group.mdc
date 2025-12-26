@@ -1,0 +1,149 @@
+---
+---
+
+# ButtonGroup Component
+
+Detailed Figma-to-React mapping for the Untitled UI ButtonGroup component.
+
+## Import
+
+```tsx
+import { ButtonGroup, ButtonGroupItem } from '@/components/untitled-ui';
+```
+
+Source: `components/untitled-ui/base/button-group.tsx`
+
+## Props API
+
+```tsx
+interface ButtonGroupProps {
+  size?: 'sm' | 'md' | 'lg';  // default: "md"
+  selectionMode?: 'single' | 'multiple';  // default: "single"
+  selectedKeys?: Set<string>;
+  defaultSelectedKeys?: Set<string>;
+  onSelectionChange?: (keys: Set<string>) => void;
+  children: ReactNode;
+  className?: string;
+}
+
+interface ButtonGroupItemProps {
+  id: string;  // Required for selection
+  iconLeading?: FC<{ className?: string }> | ReactNode;
+  iconTrailing?: FC<{ className?: string }> | ReactNode;
+  isDisabled?: boolean;
+  children?: ReactNode;
+  className?: string;
+}
+```
+
+## Figma → React Mapping
+
+### Icon Variant
+| Figma `Icon` | React |
+|--------------|-------|
+| `False` | Text only - just provide `children` |
+| `Leading` | `iconLeading={IconComponent}` with `children` |
+| `Only` | `iconLeading={IconComponent}` without `children` |
+
+### Current (Selected State)
+| Figma `Current` | React |
+|-----------------|-------|
+| `True` | Item's `id` is in `selectedKeys` or `defaultSelectedKeys` |
+| `False` | Item's `id` is not selected |
+
+### State
+| Figma `State` | React |
+|---------------|-------|
+| `Default` | Normal render |
+| `Hover` | CSS (automatic) |
+| `Focused` | CSS (automatic) |
+| `Disabled` | `isDisabled={true}` on item |
+
+## Usage Examples
+
+### Text Only
+```tsx
+<ButtonGroup>
+  <ButtonGroupItem id="view">View</ButtonGroupItem>
+  <ButtonGroupItem id="edit">Edit</ButtonGroupItem>
+  <ButtonGroupItem id="share">Share</ButtonGroupItem>
+</ButtonGroup>
+```
+
+### With Leading Icons
+```tsx
+import { Grid01, List, Columns03 } from '@untitledui/icons';
+
+<ButtonGroup defaultSelectedKeys={new Set(['grid'])}>
+  <ButtonGroupItem id="grid" iconLeading={Grid01}>Grid</ButtonGroupItem>
+  <ButtonGroupItem id="list" iconLeading={List}>List</ButtonGroupItem>
+  <ButtonGroupItem id="columns" iconLeading={Columns03}>Columns</ButtonGroupItem>
+</ButtonGroup>
+```
+
+### Icon Only
+```tsx
+import { ArrowLeft, Plus, ArrowRight } from '@untitledui/icons';
+
+<ButtonGroup>
+  <ButtonGroupItem id="prev" iconLeading={ArrowLeft} aria-label="Previous" />
+  <ButtonGroupItem id="add" iconLeading={Plus} aria-label="Add" />
+  <ButtonGroupItem id="next" iconLeading={ArrowRight} aria-label="Next" />
+</ButtonGroup>
+```
+
+### Controlled Selection
+```tsx
+const [selected, setSelected] = useState(new Set(['option1']));
+
+<ButtonGroup
+  selectedKeys={selected}
+  onSelectionChange={setSelected}
+>
+  <ButtonGroupItem id="option1">Option 1</ButtonGroupItem>
+  <ButtonGroupItem id="option2">Option 2</ButtonGroupItem>
+</ButtonGroup>
+```
+
+### Different Sizes
+```tsx
+<ButtonGroup size="sm">...</ButtonGroup>
+<ButtonGroup size="md">...</ButtonGroup>
+<ButtonGroup size="lg">...</ButtonGroup>
+```
+
+## Figma Data Example
+
+```json
+{
+  "name": "Button group",
+  "componentProperties": {
+    "Icon": { "value": "Leading" }
+  },
+  "children": [
+    {
+      "name": "_Button group base",
+      "componentProperties": {
+        "Current": { "value": "False" },
+        "Icon": { "value": "Leading" },
+        "State": { "value": "Default" }
+      },
+      "children": [
+        { "name": "placeholder", "type": "IMAGE-SVG" },
+        { "name": "Text", "characters": "Text" }
+      ]
+    }
+  ]
+}
+```
+
+Becomes:
+```tsx
+import { SomeIcon } from '@untitledui/icons';
+
+<ButtonGroup>
+  <ButtonGroupItem id="item1" iconLeading={SomeIcon}>Text</ButtonGroupItem>
+  <ButtonGroupItem id="item2" iconLeading={SomeIcon}>Text</ButtonGroupItem>
+  <ButtonGroupItem id="item3" iconLeading={SomeIcon}>Text</ButtonGroupItem>
+</ButtonGroup>
+```

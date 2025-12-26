@@ -34,3 +34,6 @@ export { Input, InputBase, TextField } from './base/input/input';
 
 // Featured Icon
 export { FeaturedIcon } from './base/featured-icon/featured-icon';
+
+// Button Group
+export { ButtonGroup, ButtonGroupItem } from './base/button-group';
