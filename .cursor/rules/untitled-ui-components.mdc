@@ -260,25 +260,29 @@ Dark mode is configured in `/theme.css` via `.dark-mode` class. Semantic tokens 
 
 ## CLI Component Names
 
-| Figma Component | CLI Name | Type |
-|-----------------|----------|------|
-| Button | `button` | base |
-| Badge | `badges` | base |
-| Avatar | `avatar` | base |
-| Checkbox | `checkbox` | base |
-| Radio group | `radio-groups` | base |
-| Toggle | `toggle` | base |
-| Tooltip | `tooltip` | base |
-| Input | `input` | base |
-| Textarea | `textarea` | base |
-| Select | `select` | base |
-| Tabs | `tabs` | application |
-| Table | `table` | application |
-| Pagination | `pagination` | application |
-| Breadcrumbs | `breadcrumbs` | application |
-| Modal | `modal` | application |
-| Dropdown | `dropdown` | base |
-| Featured icon | `featured-icon` | base |
+| Figma Component | CLI Name |
+|-----------------|----------|
+| Button | `button` |
+| Badge | `badges` |
+| Avatar | `avatar` |
+| Checkbox | `checkbox` |
+| Radio group | `radio-groups` |
+| Toggle | `toggle` |
+| Tooltip | `tooltip` |
+| Input | `input` |
+| Textarea | `textarea` |
+| Select | `select` |
+| Tabs | `tabs` |
+| Table | `table` |
+| Pagination | `pagination` |
+| Breadcrumbs | `breadcrumbs` |
+| Modal | `modal` |
+| Dropdown | `dropdown` |
+| Featured icon | `featured-icon` |
+| Button group | `button-group` |
+| Tags | `tags` |
+
+**Note:** The CLI determines the component type (base/application/marketing) automatically.
 
 ## Application-Level Components (No CLI)
 
@@ -398,13 +402,15 @@ components/
 
 The three directories match Untitled UI's React component organization:
 
-| Directory | Description | Examples |
-|-----------|-------------|----------|
-| `base/` | Foundational UI primitives | Button, Input, Badge, Avatar, Checkbox, Toggle, Tooltip |
-| `application/` | Complex app/dashboard UI | Tabs, Table, Modal, Breadcrumbs, Pagination, Dropdown |
-| `marketing/` | Landing page sections | Header Nav, Hero, Pricing, Features, Footer, Testimonials |
+| Directory | Description |
+|-----------|-------------|
+| `base/` | Foundational UI primitives (buttons, inputs, badges, etc.) |
+| `application/` | Complex app/dashboard UI (tables, navigation, etc.) |
+| `marketing/` | Landing page sections (hero, pricing, footer, etc.) |
 
-**Note:** The Figma "Foundations" file contains design tokens (Colors, Typography, Spacing) which are handled in `theme.css`, not as React components.
+**Note:** The CLI determines which directory a component belongs to. Trust the CLI's categorization rather than manually specifying types.
+
+The Figma "Foundations" file contains design tokens (Colors, Typography, Spacing) which are handled in `theme.css`, not as React components.
 
 ## Rules
 
