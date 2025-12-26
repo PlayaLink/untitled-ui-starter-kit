@@ -12,7 +12,35 @@
  * - Document any forks with @forked-from comment
  */
 
-// Export custom components here as they are created
-// Example:
-// export { PricingCard } from './pricing-card';
-// export { SidebarNav } from './sidebar-nav';
+// =============================================================================
+// BASE WRAPPERS (map to internal Figma components)
+// =============================================================================
+
+// NavItem - wraps Button, maps to _Nav item base
+export { NavItem } from "./nav-item";
+
+// NavAccountCard - wraps Avatar + Dropdown, maps to _Nav account card
+export { NavAccountCard } from "./nav-account-card";
+export type { NavAccountMenuItem } from "./nav-account-card";
+
+// CompanyLogo - maps to Company logo
+export { CompanyLogo } from "./company-logo";
+
+// =============================================================================
+// COMPOSITE COMPONENTS
+// =============================================================================
+
+// SidebarNav - composes NavItem, NavAccountCard, CompanyLogo
+export { SidebarNav } from "./sidebar-nav";
+export type { SidebarNavItem } from "./sidebar-nav";
+
+// PageHeader - composes Breadcrumbs
+export { PageHeader } from "./page-header";
+export type { BreadcrumbItemConfig } from "./page-header";
+
+// SectionHeader - composes Tabs + actions
+export { SectionHeader } from "./section-header";
+export type { SectionTab } from "./section-header";
+
+// CheckpointCard - card for inspection checkpoints
+export { CheckpointCard } from "./checkpoint-card";

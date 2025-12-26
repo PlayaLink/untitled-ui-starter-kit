@@ -22,6 +22,10 @@ export { Checkbox, CheckboxBase } from './base/checkbox';
 // Dropdown
 export { Dropdown } from './base/dropdown';
 
+// Avatar
+export { Avatar } from './base/avatar/avatar';
+export type { AvatarProps } from './base/avatar/avatar';
+
 // Featured Icon
 export { FeaturedIcon } from './base/featured-icon';
 
