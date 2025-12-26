@@ -7,7 +7,9 @@ import { cx } from "@/utils/cx";
 /**
  * PageHeader - Page header with breadcrumbs, title, and actions
  *
- * Maps to Figma component: Page header
+ * @figma https://www.figma.com/design/fGCyesc62FiaKpZszfOW2J/?node-id=72:3622
+ * Maps to Figma component: Page header (componentSetId: 72:3622)
+ *
  * Properties mapped:
  * - Style → Banner simple (default)
  * - Breakpoint → responsive via Tailwind

@@ -8,7 +8,9 @@ import { cx } from "@/utils/cx";
 /**
  * CheckpointCard - Card for displaying inspection checkpoints
  *
- * Maps to Figma component: Checkpoint Card
+ * @figma https://www.figma.com/design/fGCyesc62FiaKpZszfOW2J/?node-id=36:24564
+ * Maps to Figma component: Checkpoint Card (componentSetId: 36:24564)
+ *
  * Properties mapped:
  * - Type → Card (default)
  * - Orientation → orientation prop (horizontal/vertical)

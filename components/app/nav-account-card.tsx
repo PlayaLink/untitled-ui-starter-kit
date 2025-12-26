@@ -8,7 +8,9 @@ import { cx } from "@/utils/cx";
 /**
  * NavAccountCard - User account card for navigation
  *
- * Maps to Figma component: _Nav account card
+ * @figma https://www.figma.com/design/fGCyesc62FiaKpZszfOW2J/?node-id=67:4777
+ * Maps to Figma component: _Nav account card (componentSetId: 67:4777)
+ *
  * Properties mapped:
  * - Type → Card (always card style in this implementation)
  * - Open → controlled by Dropdown.Root

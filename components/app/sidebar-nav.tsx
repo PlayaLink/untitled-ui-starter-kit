@@ -9,7 +9,9 @@ import { NavItem } from "./nav-item";
 /**
  * SidebarNav - Sidebar navigation component
  *
- * Maps to Figma component: Sidebar navigation
+ * @figma https://www.figma.com/design/fGCyesc62FiaKpZszfOW2J/?node-id=70:3272
+ * Maps to Figma component: Sidebar navigation (componentSetId: 70:3272)
+ *
  * Properties mapped:
  * - Open → controlled via isOpen prop (for mobile)
  * - Style → Simple style

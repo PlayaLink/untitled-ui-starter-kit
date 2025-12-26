@@ -7,7 +7,9 @@ import { cx } from "@/utils/cx";
 /**
  * SectionHeader - Section header with tabs and actions
  *
- * Maps to Figma component: Section header
+ * @figma https://www.figma.com/design/fGCyesc62FiaKpZszfOW2J/?node-id=67:4471
+ * Maps to Figma component: Section header (componentSetId: 67:4471)
+ *
  * Properties mapped:
  * - Tabs → showTabs prop (defaults to true)
  * - Type → tabType prop (buttons, underline)

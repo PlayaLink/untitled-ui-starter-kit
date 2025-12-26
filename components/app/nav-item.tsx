@@ -7,7 +7,9 @@ import { cx } from "@/utils/cx";
 /**
  * NavItem - Navigation item wrapper
  *
- * Maps to Figma component: _Nav item base
+ * @figma https://www.figma.com/design/fGCyesc62FiaKpZszfOW2J/?node-id=2:9020
+ * Maps to Figma component: _Nav item base (componentSetId: 2:9020)
+ *
  * Properties mapped:
  * - Current → isCurrent prop (controls active styling)
  * - State → handled by CSS (hover, focus)

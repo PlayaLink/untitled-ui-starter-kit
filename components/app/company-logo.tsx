@@ -6,7 +6,9 @@ import { cx } from "@/utils/cx";
 /**
  * CompanyLogo - Company logo display component
  *
- * Maps to Figma component: Company logo
+ * @figma https://www.figma.com/design/fGCyesc62FiaKpZszfOW2J/?node-id=22:1496
+ * Maps to Figma component: Company logo (componentSetId: 22:1496)
+ *
  * Properties mapped:
  * - Company → companyName prop (for text display)
  * - Style → Default style (simplified)
