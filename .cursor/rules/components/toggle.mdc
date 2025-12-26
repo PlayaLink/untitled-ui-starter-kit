@@ -1,0 +1,117 @@
+---
+---
+
+# Toggle Component
+
+Detailed Figma-to-React mapping for the Untitled UI Toggle component.
+
+## Import
+
+```tsx
+import { Toggle } from '@/components/untitled-ui';
+```
+
+Source: `components/untitled-ui/base/toggle/`
+
+## Props API
+
+```tsx
+interface ToggleProps {
+  size?: 'sm' | 'md';  // default: "sm"
+
+  // Controlled
+  isSelected?: boolean;
+  onChange?: (isSelected: boolean) => void;
+
+  // Uncontrolled
+  defaultSelected?: boolean;
+
+  // States
+  isDisabled?: boolean;
+
+  // Labels
+  label?: ReactNode;
+  description?: ReactNode;
+}
+```
+
+## Figma → React Mapping
+
+### Size
+| Figma `Size` | React |
+|--------------|-------|
+| `sm` | `size="sm"` (default) |
+| `md` | `size="md"` |
+
+### State
+| Figma `State` | React |
+|---------------|-------|
+| `Default` | Normal render |
+| `Hover` | CSS (automatic) |
+| `Focused` | CSS (automatic) |
+| `Disabled` | `isDisabled={true}` |
+
+### Checked
+| Figma `Checked` | React |
+|-----------------|-------|
+| `True` | `isSelected={true}` or `defaultSelected={true}` |
+| `False` | `isSelected={false}` or omit |
+
+## Usage Examples
+
+### Basic
+```tsx
+<Toggle />
+```
+
+### With Label
+```tsx
+<Toggle label="Enable notifications" />
+```
+
+### With Description
+```tsx
+<Toggle
+  label="Dark mode"
+  description="Use dark theme across the app"
+/>
+```
+
+### Controlled
+```tsx
+const [enabled, setEnabled] = useState(false);
+
+<Toggle
+  label="Airplane mode"
+  isSelected={enabled}
+  onChange={setEnabled}
+/>
+```
+
+### Uncontrolled with Default
+```tsx
+<Toggle label="Auto-save" defaultSelected />
+```
+
+### Disabled
+```tsx
+<Toggle label="Premium feature" isDisabled />
+<Toggle label="Locked on" isSelected isDisabled />
+```
+
+## Figma Data Example
+
+```json
+{
+  "componentProperties": {
+    "Size": { "value": "md" },
+    "State": { "value": "Default" },
+    "Checked": { "value": "True" }
+  }
+}
+```
+
+Becomes:
+```tsx
+<Toggle size="md" defaultSelected />
+```

@@ -1,0 +1,161 @@
+---
+---
+
+# Alert Component
+
+Detailed Figma-to-React mapping for the Untitled UI Alert component.
+
+## Import
+
+```tsx
+import { Alert } from '@/components/untitled-ui';
+```
+
+Source: `components/untitled-ui/base/alert/`
+
+## Props API
+
+```tsx
+interface AlertProps {
+  variant?: 'info' | 'success' | 'warning' | 'error';  // default: "info"
+  size?: 'sm' | 'md' | 'lg';  // default: "md"
+  title?: ReactNode;
+  description?: ReactNode;
+  icon?: ReactNode;  // Custom icon (uses default based on variant if omitted)
+  dismissible?: boolean;
+  onDismiss?: () => void;
+  actions?: ReactNode;  // Footer actions
+  children?: ReactNode;
+}
+```
+
+## Figma → React Mapping
+
+### Type/Variant
+| Figma `Type` | React |
+|--------------|-------|
+| `Info` | `variant="info"` (default) |
+| `Success` | `variant="success"` |
+| `Warning` | `variant="warning"` |
+| `Error` | `variant="error"` |
+
+### Size
+| Figma `Size` | React |
+|--------------|-------|
+| `sm` | `size="sm"` |
+| `md` | `size="md"` (default) |
+| `lg` | `size="lg"` |
+
+### Dismissible
+| Figma `Dismissible` | React |
+|---------------------|-------|
+| `True` | `dismissible` |
+| `False` | Omit prop |
+
+## Usage Examples
+
+### Basic Variants
+```tsx
+<Alert variant="info" title="Information">
+  This is an informational message.
+</Alert>
+
+<Alert variant="success" title="Success!">
+  Your changes have been saved.
+</Alert>
+
+<Alert variant="warning" title="Warning">
+  This action may have consequences.
+</Alert>
+
+<Alert variant="error" title="Error">
+  Something went wrong. Please try again.
+</Alert>
+```
+
+### With Description
+```tsx
+<Alert
+  variant="success"
+  title="Payment successful"
+  description="Your payment of $99.00 has been processed."
+/>
+```
+
+### Dismissible
+```tsx
+const [visible, setVisible] = useState(true);
+
+{visible && (
+  <Alert
+    variant="info"
+    title="New feature available"
+    dismissible
+    onDismiss={() => setVisible(false)}
+  >
+    Check out our new dashboard.
+  </Alert>
+)}
+```
+
+### With Actions
+```tsx
+<Alert
+  variant="warning"
+  title="Unsaved changes"
+  description="You have unsaved changes that will be lost."
+  actions={
+    <>
+      <Button size="sm" color="secondary">Discard</Button>
+      <Button size="sm" color="primary">Save</Button>
+    </>
+  }
+/>
+```
+
+### Custom Icon
+```tsx
+import { Rocket } from '@untitledui/icons';
+
+<Alert
+  variant="info"
+  icon={<Rocket />}
+  title="Launch ready"
+>
+  Your app is ready to deploy.
+</Alert>
+```
+
+### Different Sizes
+```tsx
+<Alert size="sm" variant="info" title="Small alert" />
+<Alert size="md" variant="info" title="Medium alert" />
+<Alert size="lg" variant="info" title="Large alert" />
+```
+
+## Figma Data Example
+
+```json
+{
+  "componentProperties": {
+    "Type": { "value": "Success" },
+    "Size": { "value": "md" },
+    "Dismissible": { "value": "True" }
+  },
+  "children": [
+    { "name": "Title", "characters": "Changes saved" },
+    { "name": "Description", "characters": "Your profile has been updated." }
+  ]
+}
+```
+
+Becomes:
+```tsx
+<Alert
+  variant="success"
+  size="md"
+  title="Changes saved"
+  description="Your profile has been updated."
+  dismissible
+/>
+```

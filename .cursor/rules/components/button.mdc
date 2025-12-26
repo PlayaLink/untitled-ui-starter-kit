@@ -1,0 +1,158 @@
+---
+---
+
+# Button Component
+
+Detailed Figma-to-React mapping for the Untitled UI Button component.
+
+## Import
+
+```tsx
+import { Button } from '@/components/untitled-ui';
+```
+
+Source: `components/untitled-ui/base/buttons/button.tsx`
+
+## Props API
+
+```tsx
+interface ButtonProps {
+  size?: 'sm' | 'md' | 'lg' | 'xl';  // default: "sm"
+  color?:
+    | 'primary' | 'secondary' | 'tertiary'
+    | 'link-gray' | 'link-color'
+    | 'primary-destructive' | 'secondary-destructive'
+    | 'tertiary-destructive' | 'link-destructive';
+  iconLeading?: React.FC<{ className?: string }> | React.ReactNode;
+  iconTrailing?: React.FC<{ className?: string }> | React.ReactNode;
+  isDisabled?: boolean;
+  isLoading?: boolean;
+  showTextWhileLoading?: boolean;
+  noTextPadding?: boolean;
+  href?: string;  // Renders as <a> tag
+  children?: React.ReactNode;
+  className?: string;
+}
+```
+
+## Figma → React Mapping
+
+### Size
+| Figma `Size` | React |
+|--------------|-------|
+| `sm` | `size="sm"` (default) |
+| `md` | `size="md"` |
+| `lg` | `size="lg"` |
+| `xl` | `size="xl"` |
+
+### Hierarchy → `color`
+| Figma `Hierarchy` | React `color` |
+|-------------------|---------------|
+| `Primary` | `"primary"` (default) |
+| `Secondary` | `"secondary"` |
+| `Secondary gray` | `"secondary"` |
+| `Tertiary` | `"tertiary"` |
+| `Tertiary gray` | `"tertiary"` |
+| `Link` | `"link-color"` |
+| `Link gray` | `"link-gray"` |
+
+### Destructive Variants
+| Figma | React `color` |
+|-------|---------------|
+| Primary + Destructive | `"primary-destructive"` |
+| Secondary + Destructive | `"secondary-destructive"` |
+| Tertiary + Destructive | `"tertiary-destructive"` |
+| Link + Destructive | `"link-destructive"` |
+
+### State
+| Figma `State` | React |
+|---------------|-------|
+| `Default` | Normal render |
+| `Hover` | CSS `:hover` (automatic) |
+| `Focused` | CSS `:focus-visible` (automatic) |
+| `Disabled` | `isDisabled={true}` |
+| `Loading` | `isLoading={true}` |
+
+### Icons
+| Figma | React |
+|-------|-------|
+| `Icon leading` = true | `iconLeading={IconComponent}` |
+| `Icon trailing` = true | `iconTrailing={IconComponent}` |
+| `Icon only` = true | Omit `children`, add `aria-label` |
+
+## Usage Examples
+
+### Basic
+```tsx
+<Button size="md" color="primary">Click me</Button>
+```
+
+### With Icons
+```tsx
+import { Plus, ArrowRight } from '@untitledui/icons';
+
+<Button iconLeading={Plus}>Add item</Button>
+<Button iconTrailing={ArrowRight}>Continue</Button>
+```
+
+### Icon Only
+```tsx
+import { X } from '@untitledui/icons';
+<Button iconLeading={X} aria-label="Close" />
+```
+
+### Destructive
+```tsx
+import { Trash2 } from '@untitledui/icons';
+<Button color="primary-destructive" iconLeading={Trash2}>Delete</Button>
+```
+
+### Link Button
+```tsx
+<Button color="link-color">Learn more</Button>
+<Button href="/dashboard">Go to Dashboard</Button>
+```
+
+### Loading
+```tsx
+<Button isLoading>Saving...</Button>
+<Button isLoading showTextWhileLoading>Saving...</Button>
+```
+
+## Figma Data Example
+
+```json
+{
+  "componentProperties": {
+    "Size": { "value": "lg" },
+    "Hierarchy": { "value": "Secondary" },
+    "⬅️ Icon leading": { "value": "true" }
+  },
+  "children": [
+    { "name": "arrow-left", "type": "INSTANCE" },
+    { "name": "Button text", "characters": "Go back" }
+  ]
+}
+```
+
+Becomes:
+```tsx
+import { ArrowLeft } from '@untitledui/icons';
+<Button size="lg" color="secondary" iconLeading={ArrowLeft}>Go back</Button>
+```
+
+## Common Icons
+
+| Figma | Import |
+|-------|--------|
+| `arrow-right` | `ArrowRight` |
+| `arrow-left` | `ArrowLeft` |
+| `plus` | `Plus` |
+| `x` | `X` |
+| `check` | `Check` |
+| `chevron-down` | `ChevronDown` |
+| `search` | `Search` |
+| `trash-2` | `Trash2` |
+| `edit-2` | `Edit2` |
+| `download` | `Download` |
+| `upload` | `Upload` |

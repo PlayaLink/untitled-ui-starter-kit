@@ -1,0 +1,15 @@
+---
+alwaysApply: true
+---
+
+# Commit Message Conventions
+
+### Branch Name in Commit Messages
+- **ALWAYS include the branch name** at the beginning of every commit message
+- Format: `branch-name: Commit message description`
+- Example: `prototype-directory: Add order column to vercel_prototype_photos`
+
+### Console Logs Check
+- **BEFORE committing**, check all modified files for console logs (`console.log`, `console.error`, `console.warn`, `console.debug`)
+- **If console logs are found**, ask the user if they want to remove them before committing
+- The user may want to keep error logs (`console.error`) for debugging purposes

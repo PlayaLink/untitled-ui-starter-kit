@@ -1,0 +1,433 @@
+---
+alwaysApply: true
+---
+
+# Untitled UI + Figma Workflow
+
+This project uses the Untitled UI design system with Figma integration via MCP.
+
+## Quick Reference
+
+- **Design tokens**: `/theme.css`
+- **Pure components**: `components/untitled-ui/` (CLI-installed, don't modify)
+- **Custom components**: `components/app/` (app-specific, yours to edit)
+- **Icons**: `@untitledui/icons`
+- **CLI**: `npx untitledui@latest add [component] -o`
+- **Auth**: `~/.untitledui/config.json` (user has paid license)
+
+---
+
+# Part 1: Figma URL Workflow
+
+When the user provides a Figma URL, follow this workflow BEFORE writing any code.
+
+## Step 1: Fetch Figma Data
+
+Use the MCP tool `get_figma_data` with:
+- **fileKey**: Extract from URL (e.g., `figma.com/design/{fileKey}/...`)
+- **nodeId**: Extract from URL param `node-id` (convert `1176-99947` → `1176:99947`)
+
+## Step 2: Present Component Inventory
+
+**ALWAYS** show this table before coding:
+
+```markdown
+## Component Analysis for [Page/Frame Name]
+
+| # | Figma Component | Type | Untitled UI CLI | Installed? | Action Needed |
+|---|-----------------|------|-----------------|------------|---------------|
+| 1 | Button | base | `button` | ✅ Yes | - |
+| 2 | Tabs | application | `tabs` | ❌ No | Install via CLI |
+| 3 | Sidebar Nav | application | - | - | Build with Tailwind |
+
+### Summary
+
+| Status | Count |
+|--------|-------|
+| Already installed | X |
+| Need to install | Y |
+| Custom (build with Tailwind) | Z |
+| **Total** | **N** |
+```
+
+**Type column values:**
+- `base` - Primitive components (buttons, inputs, badges, avatars, etc.)
+- `application` - Composite app UI (tabs, tables, modals, navigation, etc.)
+- `marketing` - Landing page components (hero, pricing, testimonials, etc.)
+
+Then ask: "Want me to install the missing components?"
+
+## Step 3: Install Missing Components
+
+```bash
+# Standard install
+npx untitledui@latest add [component-name] -o
+
+# If "No components found" error (PRO component):
+npx untitledui@latest login
+# Then retry install
+```
+
+Components install to `components/untitled-ui/[type]/[component-name]/` where type is `base`, `application`, or `marketing`.
+
+## Step 4: Build the Code
+
+1. Use installed Untitled UI components from `components/untitled-ui/`
+2. Build custom/composed components in `components/app/`
+3. Follow design tokens from `/theme.css`
+4. See Part 8 for component organization rules
+
+---
+
+# Part 2: Parsing Figma Data
+
+## Figma Data Structure
+
+```yaml
+metadata:
+  components: {...}      # Component definitions
+  componentSets: {...}   # Variant sets
+
+nodes:
+  - id: "1234:5678"
+    name: "Component Name"
+    type: "INSTANCE" | "COMPONENT" | "FRAME" | "TEXT" | "IMAGE-SVG"
+    layout: layout_XXXXX      # → globalVars.styles
+    fills: fill_XXXXX         # → globalVars.styles
+    componentId: "..."        # Source component (for instances)
+    componentProperties: [...] # Variant props
+    children: [...]
+
+globalVars:
+  styles:
+    layout_XXXXX: { mode, gap, padding, sizing, ... }
+    fill_XXXXX: ["#HEXCODE"]
+    "Text xl/Semibold": { fontFamily, fontSize, ... }
+    "Shadows/shadow-md": { boxShadow: "..." }
+```
+
+## Resolving Style References
+
+### Colors
+1. Find `fill_XXXXX` in `globalVars.styles`
+2. Get hex value (e.g., `#6941C6`)
+3. Match to design token → Use Tailwind class
+
+| Hex | Token | Tailwind |
+|-----|-------|----------|
+| `#FFFFFF` | white | `bg-white` |
+| `#F5F5F5` | gray-50 | `bg-gray-50` |
+| `#181D27` | gray-900 | `text-gray-900` |
+| `#414651` | gray-700 | `text-gray-700` |
+| `#535862` | gray-600 | `text-gray-600` |
+| `#717680` | gray-500 | `text-gray-500` |
+| `#7F56D9` | brand-500 | `bg-brand-500` |
+| `#6941C6` | brand-600 | `bg-brand-600` |
+| `#53389E` | brand-700 | `bg-brand-700` |
+| `#F04438` | error-500 | `text-error-500` |
+| `#17B26A` | success-500 | `text-success-500` |
+| `#F79009` | warning-500 | `text-warning-500` |
+
+### Typography
+Figma styles like `"Text xl/Semibold"` map to Tailwind:
+
+| Figma Style | Tailwind |
+|-------------|----------|
+| `Text xs/Regular` | `text-xs font-normal` |
+| `Text sm/Medium` | `text-sm font-medium` |
+| `Text md/Semibold` | `text-base font-semibold` |
+| `Text lg/Bold` | `text-lg font-bold` |
+| `Text xl/Regular` | `text-xl font-normal` |
+| `Display xs/Semibold` | `text-2xl font-semibold` |
+| `Display sm/Semibold` | `text-3xl font-semibold` |
+| `Display md/Semibold` | `text-4xl font-semibold tracking-tight` |
+
+### Shadows
+| Figma Style | Tailwind |
+|-------------|----------|
+| `Shadows/shadow-xs` | `shadow-xs` |
+| `Shadows/shadow-sm` | `shadow-sm` |
+| `Shadows/shadow-md` | `shadow-md` |
+| `Shadows/shadow-lg` | `shadow-lg` |
+| `Shadows/shadow-xl` | `shadow-xl` |
+
+### Layout
+```yaml
+# Figma
+layout:
+  mode: row
+  justifyContent: space-between
+  alignItems: center
+  gap: 16px
+  padding: 24px 32px
+```
+
+```tsx
+// Tailwind
+className="flex flex-row justify-between items-center gap-4 py-6 px-8"
+```
+
+| Figma | Tailwind |
+|-------|----------|
+| `mode: row` | `flex flex-row` |
+| `mode: column` | `flex flex-col` |
+| `justifyContent: space-between` | `justify-between` |
+| `justifyContent: center` | `justify-center` |
+| `alignItems: center` | `items-center` |
+| `alignItems: stretch` | `items-stretch` |
+| `horizontal: fill` | `w-full` |
+| `horizontal: hug` | `w-fit` |
+| `vertical: fill` | `h-full` |
+| `vertical: hug` | `h-fit` |
+
+### Gap/Spacing
+| Figma | Tailwind |
+|-------|----------|
+| `4px` | `gap-1` |
+| `8px` | `gap-2` |
+| `12px` | `gap-3` |
+| `16px` | `gap-4` |
+| `24px` | `gap-6` |
+| `32px` | `gap-8` |
+
+---
+
+# Part 3: Design Tokens
+
+All tokens are defined in `/theme.css` using Tailwind CSS v4 `@theme` syntax.
+
+## Colors
+
+**Base scales** (25-950): `gray`, `brand`, `error`, `warning`, `success`, `blue`, `indigo`, `purple`, `pink`, `rose`, `orange`, `teal`, `cyan`
+
+```tsx
+<div className="bg-gray-50 text-gray-900 border-gray-200">
+<button className="bg-brand-600 hover:bg-brand-700 text-white">
+<span className="text-error-500">Error</span>
+```
+
+**Semantic tokens** (auto dark mode):
+```css
+--color-text-primary    /* gray-900 in light, gray-50 in dark */
+--color-text-secondary  /* gray-700 in light, gray-300 in dark */
+--color-bg-primary      /* white in light, gray-950 in dark */
+--color-border-primary  /* gray-300 in light, gray-700 in dark */
+```
+
+## Border Radius
+
+| Token | Value | Tailwind |
+|-------|-------|----------|
+| `--radius-xs` | 0.125rem | `rounded-xs` |
+| `--radius-sm` | 0.25rem | `rounded-sm` |
+| `--radius-md` | 0.375rem | `rounded-md` |
+| `--radius-lg` | 0.5rem | `rounded-lg` |
+| `--radius-xl` | 0.75rem | `rounded-xl` |
+| `--radius-2xl` | 1rem | `rounded-2xl` |
+| `--radius-full` | 9999px | `rounded-full` |
+
+## Shadows
+
+| Token | Tailwind |
+|-------|----------|
+| `--shadow-xs` | `shadow-xs` |
+| `--shadow-sm` | `shadow-sm` |
+| `--shadow-md` | `shadow-md` |
+| `--shadow-lg` | `shadow-lg` |
+| `--shadow-xl` | `shadow-xl` |
+
+## Dark Mode
+
+Dark mode is configured in `/theme.css` via `.dark-mode` class. Semantic tokens automatically switch. Use:
+
+```tsx
+// Automatic (preferred)
+<div className="bg-primary text-primary">
+
+// Explicit overrides
+<div className="bg-white dark:bg-gray-900">
+```
+
+---
+
+# Part 4: Component Inventory
+
+## CLI Component Names
+
+| Figma Component | CLI Name | Type |
+|-----------------|----------|------|
+| Button | `button` | base |
+| Badge | `badges` | base |
+| Avatar | `avatar` | base |
+| Checkbox | `checkbox` | base |
+| Radio group | `radio-groups` | base |
+| Toggle | `toggle` | base |
+| Tooltip | `tooltip` | base |
+| Input | `input` | base |
+| Textarea | `textarea` | base |
+| Select | `select` | base |
+| Tabs | `tabs` | application |
+| Table | `table` | application |
+| Pagination | `pagination` | application |
+| Breadcrumbs | `breadcrumbs` | application |
+| Modal | `modal` | application |
+| Dropdown menu | `dropdown-menu` | application |
+| Featured icon | `featured-icon` | base |
+
+## Application-Level Components (No CLI)
+
+These are NOT in the base library - build with Tailwind:
+- Sidebar navigation
+- Page headers
+- Nav items
+- Account cards
+- Custom cards
+
+---
+
+# Part 5: Icons
+
+Import from `@untitledui/icons`:
+
+```tsx
+import { ArrowRight, Check, X, Plus, Search } from '@untitledui/icons';
+
+// Pass as component (recommended)
+<Button iconTrailing={ArrowRight}>Continue</Button>
+
+// Or as element
+<Button iconLeading={<Check data-icon />}>Confirm</Button>
+```
+
+**Figma name → Import**: kebab-case to PascalCase
+- `arrow-right` → `ArrowRight`
+- `check-circle` → `CheckCircle`
+- `user-plus-01` → `UserPlus01`
+
+See `docs/icon-mapping.json` for full mapping.
+
+---
+
+# Part 6: State Handling
+
+**Figma states are NOT React props** (except disabled/loading):
+
+| Figma State | React |
+|-------------|-------|
+| `State=Default` | Normal render |
+| `State=Hover` | CSS handles automatically |
+| `State=Focus` | CSS handles automatically |
+| `State=Disabled` | `isDisabled={true}` |
+| `State=Loading` | `isLoading={true}` |
+| `Destructive=True` | `color="primary-destructive"` |
+
+---
+
+# Part 7: Component Props Reference
+
+For detailed component APIs (props, Figma-to-React mappings), see:
+`.cursor/rules/components/[component-name].mdc`
+
+Available component docs:
+- `components/button.mdc` - Button props, hierarchy → color mapping
+- `components/input.mdc` - Input props, validation states
+- `components/badge.mdc` - Badge variants (dot, icon, image, etc.)
+- `components/avatar.mdc` - Avatar props, fallbacks, status
+- `components/checkbox.mdc` - Checkbox props, indeterminate state
+- `components/radio-group.mdc` - RadioGroup types and props
+- `components/toggle.mdc` - Toggle props
+- `components/modal.mdc` - Modal composition pattern
+- `components/alert.mdc` - Alert variants, dismissible
+
+For icon name mappings, see:
+- `docs/icon-mapping.json`
+
+---
+
+# Part 8: Component Organization
+
+## Directory Structure
+
+```
+components/
+├── untitled-ui/          # PURE - CLI-installed, never manually edit
+│   ├── base/             # Primitive components (Button, Input, Badge, Avatar, etc.)
+│   ├── application/      # App UI components (Tabs, Breadcrumbs, Table, Modal, etc.)
+│   ├── marketing/        # Marketing page components (Hero, Pricing, Footer, etc.)
+│   └── index.ts          # Re-exports all components
+│
+└── app/                  # CUSTOM - app-specific components
+    ├── index.ts          # Re-exports
+    └── [component].tsx   # Your components
+```
+
+## Untitled UI Component Types
+
+The three directories match Untitled UI's React component organization:
+
+| Directory | Description | Examples |
+|-----------|-------------|----------|
+| `base/` | Foundational UI primitives | Button, Input, Badge, Avatar, Checkbox, Toggle, Tooltip |
+| `application/` | Complex app/dashboard UI | Tabs, Table, Modal, Breadcrumbs, Pagination, Dropdown |
+| `marketing/` | Landing page sections | Header Nav, Hero, Pricing, Features, Footer, Testimonials |
+
+**Note:** The Figma "Foundations" file contains design tokens (Colors, Typography, Spacing) which are handled in `theme.css`, not as React components.
+
+## Rules
+
+| Scenario | Directory | Approach |
+|----------|-----------|----------|
+| Using component as-is | `untitled-ui/` | Import directly, never modify |
+| Composing components | `app/` | Create new component that imports from `untitled-ui/` |
+| Modifying a component | `app/` | Copy from `untitled-ui/`, rename, add `@forked-from` |
+| Building from scratch | `app/` | Build with Tailwind, may use `untitled-ui/` primitives |
+
+## Why This Matters
+
+- **`untitled-ui/`** can be updated via CLI without breaking your code
+- **`app/`** is yours to customize freely
+- Clear separation between library code and app code
+
+## Composition Example (Preferred)
+
+```tsx
+// components/app/pricing-card.tsx
+import { Button, Badge } from '@/components/untitled-ui';
+
+export function PricingCard({ plan, price, onSelect }) {
+  return (
+    <div className="rounded-xl border border-gray-200 p-6">
+      <Badge color="brand">{plan}</Badge>
+      <p className="text-2xl font-semibold mt-2">{price}</p>
+      <Button color="primary" className="w-full mt-4" onPress={onSelect}>
+        Get started
+      </Button>
+    </div>
+  );
+}
+```
+
+## Fork Example (When Necessary)
+
+```tsx
+// components/app/button-with-tooltip.tsx
+/**
+ * @forked-from untitled-ui/base/buttons/button.tsx
+ * @reason Need integrated tooltip behavior not achievable via composition
+ * @date 2024-12-26
+ */
+
+export function ButtonWithTooltip({ tooltip, children, ...props }) {
+  // Modified implementation
+}
+```
+
+## Import Patterns
+
+```tsx
+// Pure components - import from untitled-ui
+import { Button, Badge, Avatar } from '@/components/untitled-ui';
+
+// Custom components - import from app
+import { PricingCard, SidebarNav } from '@/components/app';
+```

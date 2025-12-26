@@ -1,0 +1,186 @@
+---
+---
+
+# RadioGroup Component
+
+Detailed Figma-to-React mapping for the Untitled UI RadioGroup components.
+
+## Import
+
+```tsx
+import { RadioGroup } from '@/components/untitled-ui';
+// Or specific variants:
+import {
+  RadioGroupRadioButton,
+  RadioGroupCheckbox,
+  RadioGroupIconSimple,
+  RadioGroupIconCard,
+  RadioGroupAvatar,
+  RadioGroupPaymentIcon
+} from '@/components/untitled-ui';
+```
+
+Source: `components/untitled-ui/base/radio-groups/`
+
+## Figma Type → React Component
+
+| Figma `Type` | React Component |
+|--------------|-----------------|
+| `Radio button` | `RadioGroup.RadioButton` |
+| `Checkbox` | `RadioGroup.Checkbox` |
+| `Icon simple` | `RadioGroup.IconSimple` |
+| `Icon card` | `RadioGroup.IconCard` |
+| `Avatar` | `RadioGroup.Avatar` |
+| `Payment icon` | `RadioGroup.PaymentIcon` |
+
+## Props API
+
+```tsx
+interface RadioGroupItemType {
+  value: string;
+  title: string;
+  description: string;
+  secondaryTitle: string;
+  icon: FC<{ className?: string }>;
+  disabled?: boolean;
+}
+
+interface RadioGroupProps {
+  size?: 'sm' | 'md';  // default: "sm"
+  items: RadioGroupItemType[];
+  value?: string;
+  defaultValue?: string;
+  onChange?: (value: string) => void;
+  isDisabled?: boolean;
+  className?: string;
+}
+```
+
+## Figma → React Mapping
+
+### Size
+| Figma `Size` | React |
+|--------------|-------|
+| `sm` | `size="sm"` (default) |
+| `md` | `size="md"` |
+
+### State
+| Figma `State` | React |
+|---------------|-------|
+| `Default` | Normal render |
+| `Hover` | CSS (automatic) |
+| `Focused` | CSS (automatic) |
+| `Disabled` | `disabled: true` on item, or `isDisabled` on group |
+
+### Selected
+| Figma `Selected` | React |
+|------------------|-------|
+| `True` | Item's `value` matches group's `value` or `defaultValue` |
+| `False` | Item's `value` does not match |
+
+## Usage Examples
+
+### Radio Button Type
+```tsx
+import { RadioGroup } from '@/components/untitled-ui';
+import { LayersTwo01, Building07 } from '@untitledui/icons';
+
+const plans = [
+  {
+    value: 'basic',
+    title: 'Basic plan',
+    secondaryTitle: '$10/mth',
+    description: 'Includes up to 10 users, 20GB individual data.',
+    icon: LayersTwo01,
+  },
+  {
+    value: 'business',
+    title: 'Business plan',
+    secondaryTitle: '$20/mth',
+    description: 'Includes up to 20 users, 40GB individual data.',
+    icon: Building07,
+  },
+];
+
+<RadioGroup.RadioButton
+  size="sm"
+  items={plans}
+  defaultValue="basic"
+/>
+```
+
+### Checkbox Type
+```tsx
+<RadioGroup.Checkbox
+  size="md"
+  items={plans}
+  onChange={(value) => console.log(value)}
+/>
+```
+
+### Icon Simple Type
+```tsx
+<RadioGroup.IconSimple
+  size="sm"
+  items={iconOptions}
+/>
+```
+
+### With Disabled Item
+```tsx
+const items = [
+  { value: 'opt1', title: 'Option 1', ... },
+  { value: 'opt2', title: 'Option 2', disabled: true, ... },
+  { value: 'opt3', title: 'Option 3', ... },
+];
+
+<RadioGroup.RadioButton items={items} />
+```
+
+### Entire Group Disabled
+```tsx
+<RadioGroup.RadioButton items={items} isDisabled />
+```
+
+## Figma Data Example
+
+```json
+{
+  "componentProperties": {
+    "Selected": { "value": "True" },
+    "Size": { "value": "md" },
+    "Type": { "value": "Radio button" },
+    "State": { "value": "Default" }
+  },
+  "children": [
+    { "name": "Title", "characters": "Basic plan" },
+    { "name": "Secondary title", "characters": "$10/mth" },
+    { "name": "Description", "characters": "Includes up to 10 users" }
+  ]
+}
+```
+
+Becomes:
+```tsx
+<RadioGroup.RadioButton
+  size="md"
+  items={[
+    {
+      value: 'basic',
+      title: 'Basic plan',
+      secondaryTitle: '$10/mth',
+      description: 'Includes up to 10 users',
+      icon: LayersTwo01,
+    },
+  ]}
+  defaultValue="basic"
+/>
+```
+
+## Building from Multiple Figma Items
+
+RadioGroupItem in Figma represents a single item. When building:
+1. Collect all RadioGroupItem instances in the same group
+2. Extract text content (title, secondaryTitle, description)
+3. Build the `items` array
+4. Set `defaultValue` to the item with `Selected=True`

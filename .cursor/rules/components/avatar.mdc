@@ -1,0 +1,148 @@
+---
+---
+
+# Avatar Component
+
+Detailed Figma-to-React mapping for the Untitled UI Avatar components.
+
+## Import
+
+```tsx
+import {
+  Avatar,
+  AvatarCompanyIcon,
+  AvatarAddButton
+} from '@/components/untitled-ui';
+```
+
+Source: `components/untitled-ui/base/avatar/`
+
+## Component Variants
+
+| Use Case | React Component |
+|----------|-----------------|
+| User avatar | `Avatar` |
+| Company logo | `AvatarCompanyIcon` |
+| Add user button | `AvatarAddButton` |
+
+## Props API
+
+```tsx
+interface AvatarProps {
+  size?: 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';  // default: "md"
+  src?: string;  // Image URL
+  alt?: string;  // Alt text
+
+  // Fallback options (when no image)
+  initials?: string;  // e.g., "JD"
+  placeholderIcon?: FC<{ className?: string }>;  // Icon component
+  placeholder?: ReactNode;  // Custom fallback
+
+  // Status & badges
+  status?: 'online' | 'offline';
+  verified?: boolean;  // Adds checkmark
+  badge?: ReactNode;  // Top-right corner content
+}
+```
+
+## Figma → React Mapping
+
+### Size
+| Figma `Size` | React |
+|--------------|-------|
+| `xxs` | `size="xxs"` |
+| `xs` | `size="xs"` |
+| `sm` | `size="sm"` |
+| `md` | `size="md"` (default) |
+| `lg` | `size="lg"` |
+| `xl` | `size="xl"` |
+| `2xl` | `size="2xl"` |
+
+### Placeholder
+| Figma `Placeholder` | React |
+|---------------------|-------|
+| Initials shown | `initials="JD"` |
+| Icon shown | `placeholderIcon={User01}` |
+| Custom | `placeholder={<CustomElement />}` |
+
+### Status Icon
+| Figma `Status icon` | React |
+|---------------------|-------|
+| Online indicator | `status="online"` |
+| Offline indicator | `status="offline"` |
+| None | Omit prop |
+
+### Verified
+| Figma `Verified` | React |
+|------------------|-------|
+| `True` | `verified` |
+| `False` | Omit prop |
+
+## Usage Examples
+
+### Basic with Image
+```tsx
+<Avatar src="/user.jpg" alt="John Doe" />
+```
+
+### With Initials Fallback
+```tsx
+<Avatar initials="JD" size="lg" />
+```
+
+### With Icon Fallback
+```tsx
+import { User01 } from '@untitledui/icons';
+
+<Avatar placeholderIcon={User01} />
+```
+
+### With Status
+```tsx
+<Avatar src="/user.jpg" status="online" />
+<Avatar src="/user.jpg" status="offline" />
+```
+
+### Verified User
+```tsx
+<Avatar src="/user.jpg" verified />
+```
+
+### With Badge
+```tsx
+<Avatar
+  src="/user.jpg"
+  badge={<Badge size="sm" color="brand">Admin</Badge>}
+/>
+```
+
+### Company Icon
+```tsx
+<AvatarCompanyIcon src="/company-logo.png" size="md" />
+```
+
+### Add Button (for avatar groups)
+```tsx
+<AvatarAddButton size="md" onClick={handleAddUser} />
+```
+
+## Figma Data Example
+
+```json
+{
+  "componentProperties": {
+    "Size": { "value": "lg" },
+    "Placeholder": { "value": "Initials" },
+    "Status icon": { "value": "Online" },
+    "Verified": { "value": "False" }
+  },
+  "children": [
+    { "name": "Initials", "characters": "JD" }
+  ]
+}
+```
+
+Becomes:
+```tsx
+<Avatar size="lg" initials="JD" status="online" />
+```

@@ -1,0 +1,148 @@
+---
+---
+
+# Checkbox Component
+
+Detailed Figma-to-React mapping for the Untitled UI Checkbox component.
+
+## Import
+
+```tsx
+import { Checkbox } from '@/components/untitled-ui';
+```
+
+Source: `components/untitled-ui/base/checkbox/`
+
+## Props API
+
+```tsx
+interface CheckboxProps {
+  size?: 'sm' | 'md';  // default: "sm"
+  label?: ReactNode;
+  hint?: ReactNode;
+
+  // Controlled
+  isSelected?: boolean;
+  onChange?: (isSelected: boolean) => void;
+
+  // Uncontrolled
+  defaultSelected?: boolean;
+
+  // States
+  isIndeterminate?: boolean;
+  isDisabled?: boolean;
+
+  // Form
+  name?: string;
+  value?: string;
+}
+```
+
+**Note:** Uses React Aria patterns - `isSelected` not `checked`.
+
+## Figma → React Mapping
+
+### Size
+| Figma `Size` | React |
+|--------------|-------|
+| `sm` | `size="sm"` (default) |
+| `md` | `size="md"` |
+
+### State
+| Figma `State` | React |
+|---------------|-------|
+| `Default` | Normal render |
+| `Hover` | CSS (automatic) |
+| `Focused` | CSS (automatic) |
+| `Disabled` | `isDisabled={true}` |
+
+### Checked
+| Figma `Checked` | React |
+|-----------------|-------|
+| `True` | `isSelected={true}` or `defaultSelected={true}` |
+| `False` | `isSelected={false}` or omit |
+
+### Indeterminate
+| Figma `Indeterminate` | React |
+|-----------------------|-------|
+| `True` | `isIndeterminate={true}` |
+| `False` | Omit prop |
+
+## Usage Examples
+
+### Basic
+```tsx
+<Checkbox label="Accept terms and conditions" />
+```
+
+### With Hint
+```tsx
+<Checkbox
+  label="Email notifications"
+  hint="Receive updates about your account"
+/>
+```
+
+### Controlled
+```tsx
+const [checked, setChecked] = useState(false);
+
+<Checkbox
+  label="Subscribe"
+  isSelected={checked}
+  onChange={setChecked}
+/>
+```
+
+### Uncontrolled with Default
+```tsx
+<Checkbox label="Remember me" defaultSelected />
+```
+
+### Indeterminate (for "select all")
+```tsx
+<Checkbox
+  label="Select all"
+  isIndeterminate={someSelected && !allSelected}
+  isSelected={allSelected}
+/>
+```
+
+### Disabled
+```tsx
+<Checkbox label="Premium feature" isDisabled />
+<Checkbox label="Already selected" isSelected isDisabled />
+```
+
+### Different Sizes
+```tsx
+<Checkbox size="sm" label="Small checkbox" />
+<Checkbox size="md" label="Medium checkbox" />
+```
+
+## Figma Data Example
+
+```json
+{
+  "componentProperties": {
+    "Size": { "value": "md" },
+    "State": { "value": "Default" },
+    "Checked": { "value": "True" },
+    "Indeterminate": { "value": "False" }
+  },
+  "children": [
+    { "name": "Label", "characters": "Remember me" },
+    { "name": "Hint", "characters": "Stay signed in for 30 days" }
+  ]
+}
+```
+
+Becomes:
+```tsx
+<Checkbox
+  size="md"
+  label="Remember me"
+  hint="Stay signed in for 30 days"
+  defaultSelected
+/>
+```

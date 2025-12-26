@@ -1,0 +1,160 @@
+---
+---
+
+# Badge Component
+
+Detailed Figma-to-React mapping for the Untitled UI Badge components.
+
+## Import
+
+```tsx
+import {
+  Badge,
+  BadgeWithDot,
+  BadgeWithIcon,
+  BadgeIcon,
+  BadgeWithImage,
+  BadgeWithFlag,
+  BadgeWithButton
+} from '@/components/untitled-ui';
+```
+
+Source: `components/untitled-ui/base/badges/`
+
+## Component Variants
+
+| Figma Feature | React Component |
+|---------------|-----------------|
+| Basic text badge | `Badge` |
+| With status dot | `BadgeWithDot` |
+| With icon | `BadgeWithIcon` |
+| Icon only (no text) | `BadgeIcon` |
+| With image | `BadgeWithImage` |
+| With country flag | `BadgeWithFlag` |
+| With close button | `BadgeWithButton` |
+
+## Props API
+
+```tsx
+// Common props for all variants
+interface BadgeBaseProps {
+  size?: 'sm' | 'md' | 'lg';  // default: "md"
+  type?: 'pill-color' | 'badge-color' | 'badge-modern';  // default: "pill-color"
+  color?: 'gray' | 'brand' | 'error' | 'warning' | 'success'
+        | 'gray-blue' | 'blue-light' | 'blue' | 'indigo'
+        | 'purple' | 'pink' | 'orange';  // default: "gray"
+  children: ReactNode;  // Badge text
+}
+
+// BadgeWithIcon additional props
+interface BadgeWithIconProps extends BadgeBaseProps {
+  iconLeading?: ReactNode;
+  iconTrailing?: ReactNode;
+}
+
+// BadgeWithImage additional props
+interface BadgeWithImageProps extends BadgeBaseProps {
+  imgSrc: string;
+}
+
+// BadgeWithFlag additional props
+interface BadgeWithFlagProps extends BadgeBaseProps {
+  flag: string;  // Country code
+}
+
+// BadgeWithButton additional props
+interface BadgeWithButtonProps extends BadgeBaseProps {
+  onButtonClick?: () => void;
+  buttonLabel?: string;
+}
+```
+
+## Figma → React Mapping
+
+### Size
+| Figma `Size` | React |
+|--------------|-------|
+| `sm` | `size="sm"` |
+| `md` | `size="md"` (default) |
+| `lg` | `size="lg"` |
+
+### Type
+| Figma `Type` | React |
+|--------------|-------|
+| `Pill color` | `type="pill-color"` (default) |
+| `Badge color` | `type="badge-color"` |
+| `Badge modern` | `type="badge-modern"` |
+
+### Color
+| Figma `Color` | React |
+|---------------|-------|
+| `Gray` | `color="gray"` (default) |
+| `Brand` | `color="brand"` |
+| `Error` | `color="error"` |
+| `Warning` | `color="warning"` |
+| `Success` | `color="success"` |
+| `Blue` | `color="blue"` |
+| `Purple` | `color="purple"` |
+| etc. | etc. |
+
+## Usage Examples
+
+### Basic Badge
+```tsx
+<Badge color="brand">New</Badge>
+<Badge color="success" size="lg">Active</Badge>
+```
+
+### With Status Dot
+```tsx
+<BadgeWithDot color="success">Online</BadgeWithDot>
+<BadgeWithDot color="error">Offline</BadgeWithDot>
+```
+
+### With Icon
+```tsx
+import { ArrowUp } from '@untitledui/icons';
+
+<BadgeWithIcon color="success" iconLeading={<ArrowUp />}>
+  12%
+</BadgeWithIcon>
+```
+
+### Icon Only
+```tsx
+import { Star01 } from '@untitledui/icons';
+
+<BadgeIcon color="warning">
+  <Star01 />
+</BadgeIcon>
+```
+
+### With Close Button
+```tsx
+<BadgeWithButton
+  color="brand"
+  onButtonClick={() => handleRemove()}
+>
+  React
+</BadgeWithButton>
+```
+
+## Figma Data Example
+
+```json
+{
+  "componentProperties": {
+    "Size": { "value": "md" },
+    "Type": { "value": "Pill color" },
+    "Color": { "value": "Success" }
+  },
+  "children": [
+    { "name": "Label", "characters": "Active" }
+  ]
+}
+```
+
+Becomes:
+```tsx
+<Badge size="md" type="pill-color" color="success">Active</Badge>
+```

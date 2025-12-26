@@ -1,0 +1,140 @@
+---
+---
+
+# Input Component
+
+Detailed Figma-to-React mapping for the Untitled UI Input component.
+
+## Import
+
+```tsx
+import { Input } from '@/components/untitled-ui';
+```
+
+Source: `components/untitled-ui/base/base/input/input.tsx`
+
+## Props API
+
+```tsx
+interface InputProps {
+  size?: 'sm' | 'md';  // default: "sm"
+  type?: 'text' | 'email' | 'password' | 'number' | etc;
+  label?: string;
+  hint?: ReactNode;
+  placeholder?: string;
+  icon?: ReactNode;
+  tooltip?: string;  // Help icon tooltip content
+  shortcut?: string | boolean;  // Keyboard shortcut badge
+  isInvalid?: boolean;  // Destructive/error state
+  isDisabled?: boolean;
+  name?: string;
+  value?: string;
+  defaultValue?: string;
+  onChange?: (e: ChangeEvent) => void;
+}
+```
+
+## Figma → React Mapping
+
+### Size
+| Figma `Size` | React |
+|--------------|-------|
+| `sm` | `size="sm"` (default) |
+| `md` | `size="md"` |
+
+### State
+| Figma `State` | React |
+|---------------|-------|
+| `Default` | Normal render |
+| `Placeholder` | Shows placeholder (default behavior) |
+| `Filled` | Has value |
+| `Focused` | CSS `:focus` (automatic) |
+| `Disabled` | `isDisabled={true}` |
+
+### Destructive
+| Figma `Destructive` | React |
+|---------------------|-------|
+| `True` | `isInvalid={true}` (shows error icon) |
+| `False` | Normal state |
+
+### Other Properties
+| Figma | React |
+|-------|-------|
+| `Label` | `label="..."` |
+| `Hint text` | `hint="..."` |
+| `Help icon` | `tooltip="..."` |
+| `Icon` | `icon={<IconComponent />}` |
+
+## Usage Examples
+
+### Basic
+```tsx
+<Input label="Email" type="email" placeholder="you@example.com" />
+```
+
+### With Hint
+```tsx
+<Input
+  label="Password"
+  type="password"
+  hint="Must be at least 8 characters"
+/>
+```
+
+### With Icon
+```tsx
+import { Mail01 } from '@untitledui/icons';
+
+<Input label="Email" icon={<Mail01 />} />
+```
+
+### Error State
+```tsx
+<Input
+  label="Email"
+  isInvalid
+  hint="Please enter a valid email address"
+/>
+```
+
+### With Tooltip
+```tsx
+<Input
+  label="API Key"
+  tooltip="Find this in your dashboard settings"
+/>
+```
+
+### With Keyboard Shortcut
+```tsx
+<Input placeholder="Search..." shortcut="⌘K" />
+// Or use true for default "⌘K"
+<Input placeholder="Search..." shortcut />
+```
+
+## Figma Data Example
+
+```json
+{
+  "componentProperties": {
+    "Size": { "value": "md" },
+    "State": { "value": "Default" },
+    "Destructive": { "value": "False" },
+    "Label": { "value": "True" },
+    "Hint text": { "value": "True" }
+  },
+  "children": [
+    { "name": "Label", "characters": "Email address" },
+    { "name": "Hint", "characters": "Enter your work email" }
+  ]
+}
+```
+
+Becomes:
+```tsx
+<Input
+  size="md"
+  label="Email address"
+  hint="Enter your work email"
+/>
+```
