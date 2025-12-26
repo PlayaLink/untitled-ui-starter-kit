@@ -9,17 +9,16 @@ This project uses the Untitled UI design system with Figma integration via MCP.
 ## Quick Reference
 
 - **Design tokens**: `/theme.css`
-- **Pure components**: `components/untitled-ui/` (CLI-installed, don't modify)
+- **Components**: `components/untitled-ui/` (pre-installed, import from index)
 - **Custom components**: `components/app/` (app-specific, yours to edit)
 - **Icons**: `@untitledui/icons`
-- **CLI**: `npx untitledui@latest add [component] -p components/untitled-ui/base -o`
-- **Auth**: `~/.untitledui/config.json` (user has paid license)
+- **Import pattern**: `import { Button, Input, Select } from '@/components/untitled-ui'`
 
 ---
 
 # Part 1: Figma URL Workflow
 
-When the user provides a Figma URL, follow this workflow BEFORE writing any code.
+When the user provides a Figma URL:
 
 ## Step 1: Fetch Figma Data
 
@@ -27,61 +26,14 @@ Use the MCP tool `get_figma_data` with:
 - **fileKey**: Extract from URL (e.g., `figma.com/design/{fileKey}/...`)
 - **nodeId**: Extract from URL param `node-id` (convert `1176-99947` → `1176:99947`)
 
-## Step 2: Present Component Inventory
+## Step 2: Build the Code
 
-**ALWAYS** show this table before coding:
+1. Identify which Untitled UI components match the Figma design
+2. Import from `@/components/untitled-ui`
+3. Build custom/composed components in `components/app/`
+4. Follow design tokens from `/theme.css`
 
-```markdown
-## Component Analysis for [Page/Frame Name]
-
-| # | Figma Component | Type | Untitled UI CLI | Installed? | Action Needed |
-|---|-----------------|------|-----------------|------------|---------------|
-| 1 | Button | base | `button` | ✅ Yes | - |
-| 2 | Tabs | application | `tabs` | ❌ No | Install via CLI |
-| 3 | Sidebar Nav | application | - | - | Build with Tailwind |
-
-### Summary
-
-| Status | Count |
-|--------|-------|
-| Already installed | X |
-| Need to install | Y |
-| Custom (build with Tailwind) | Z |
-| **Total** | **N** |
-```
-
-**Type column values:**
-- `base` - Primitive components (buttons, inputs, badges, avatars, etc.)
-- `application` - Composite app UI (tabs, tables, modals, navigation, etc.)
-- `marketing` - Landing page components (hero, pricing, testimonials, etc.)
-
-Then ask: "Want me to install the missing components?"
-
-## Step 3: Install Missing Components
-
-```bash
-# Base components (buttons, inputs, badges, avatars, etc.)
-npx untitledui@latest add [component-name] -p components/untitled-ui/base -o
-
-# Application components (tabs, tables, modals, etc.)
-npx untitledui@latest add [component-name] -p components/untitled-ui/application -o
-
-# Marketing components (hero, pricing, footer, etc.)
-npx untitledui@latest add [component-name] -p components/untitled-ui/marketing -o
-
-# If "No components found" error (PRO component):
-npx untitledui@latest login
-# Then retry install
-```
-
-The `-p` flag specifies the install path. The `-o` flag overwrites existing files.
-
-## Step 4: Build the Code
-
-1. Use installed Untitled UI components from `components/untitled-ui/`
-2. Build custom/composed components in `components/app/`
-3. Follow design tokens from `/theme.css`
-4. See Part 8 for component organization rules
+**All base and application components are pre-installed.** Just import and use them.
 
 ---
 
@@ -115,10 +67,6 @@ globalVars:
 ## Resolving Style References
 
 ### Colors
-1. Find `fill_XXXXX` in `globalVars.styles`
-2. Get hex value (e.g., `#6941C6`)
-3. Match to design token → Use Tailwind class
-
 | Hex | Token | Tailwind |
 |-----|-------|----------|
 | `#FFFFFF` | white | `bg-white` |
@@ -135,8 +83,6 @@ globalVars:
 | `#F79009` | warning-500 | `text-warning-500` |
 
 ### Typography
-Figma styles like `"Text xl/Semibold"` map to Tailwind:
-
 | Figma Style | Tailwind |
 |-------------|----------|
 | `Text xs/Regular` | `text-xs font-normal` |
@@ -158,21 +104,6 @@ Figma styles like `"Text xl/Semibold"` map to Tailwind:
 | `Shadows/shadow-xl` | `shadow-xl` |
 
 ### Layout
-```yaml
-# Figma
-layout:
-  mode: row
-  justifyContent: space-between
-  alignItems: center
-  gap: 16px
-  padding: 24px 32px
-```
-
-```tsx
-// Tailwind
-className="flex flex-row justify-between items-center gap-4 py-6 px-8"
-```
-
 | Figma | Tailwind |
 |-------|----------|
 | `mode: row` | `flex flex-row` |
@@ -222,15 +153,15 @@ All tokens are defined in `/theme.css` using Tailwind CSS v4 `@theme` syntax.
 
 ## Border Radius
 
-| Token | Value | Tailwind |
-|-------|-------|----------|
-| `--radius-xs` | 0.125rem | `rounded-xs` |
-| `--radius-sm` | 0.25rem | `rounded-sm` |
-| `--radius-md` | 0.375rem | `rounded-md` |
-| `--radius-lg` | 0.5rem | `rounded-lg` |
-| `--radius-xl` | 0.75rem | `rounded-xl` |
-| `--radius-2xl` | 1rem | `rounded-2xl` |
-| `--radius-full` | 9999px | `rounded-full` |
+| Token | Tailwind |
+|-------|----------|
+| `--radius-xs` | `rounded-xs` |
+| `--radius-sm` | `rounded-sm` |
+| `--radius-md` | `rounded-md` |
+| `--radius-lg` | `rounded-lg` |
+| `--radius-xl` | `rounded-xl` |
+| `--radius-2xl` | `rounded-2xl` |
+| `--radius-full` | `rounded-full` |
 
 ## Shadows
 
@@ -242,56 +173,46 @@ All tokens are defined in `/theme.css` using Tailwind CSS v4 `@theme` syntax.
 | `--shadow-lg` | `shadow-lg` |
 | `--shadow-xl` | `shadow-xl` |
 
-## Dark Mode
-
-Dark mode is configured in `/theme.css` via `.dark-mode` class. Semantic tokens automatically switch. Use:
-
-```tsx
-// Automatic (preferred)
-<div className="bg-primary text-primary">
-
-// Explicit overrides
-<div className="bg-white dark:bg-gray-900">
-```
-
 ---
 
-# Part 4: Component Inventory
+# Part 4: Available Components
 
-## CLI Component Names
+## Pre-installed Components
 
-| Figma Component | CLI Name |
-|-----------------|----------|
-| Button | `button` |
-| Badge | `badges` |
-| Avatar | `avatar` |
-| Checkbox | `checkbox` |
-| Radio group | `radio-groups` |
-| Toggle | `toggle` |
-| Tooltip | `tooltip` |
-| Input | `input` |
-| Textarea | `textarea` |
-| Select | `select` |
-| Tabs | `tabs` |
-| Table | `table` |
-| Pagination | `pagination` |
-| Breadcrumbs | `breadcrumbs` |
-| Modal | `modal` |
-| Dropdown | `dropdown` |
-| Featured icon | `featured-icon` |
-| Button group | `button-group` |
-| Tags | `tags` |
+All these components are ready to import from `@/components/untitled-ui`:
 
-**Note:** The CLI determines the component type (base/application/marketing) automatically.
+### Base Components
+- `Button`, `ButtonGroup`, `ButtonGroupItem`
+- `Checkbox`, `CheckboxBase`
+- `Dropdown` (compound: `Dropdown.Root`, `.Menu`, `.Item`, etc.)
+- `FeaturedIcon`
+- `Input`, `InputBase`, `TextField`, `Label`, `HintText`
+- `RadioGroup.*` variants (RadioButton, Checkbox, IconSimple, IconCard, Avatar, PaymentIcon)
+- `Select`, `ComboBox`, `MultiSelect`, `SelectItem`
+- `Slider`
+- `TagGroup`, `TagList`, `Tag`
+- `TextArea`, `TextAreaBase`
+- `Toggle`, `ToggleBase`
+- `Tooltip`, `TooltipTrigger`
 
-## Application-Level Components (No CLI)
+### Application Components
+- `Breadcrumbs`, `BreadcrumbItem`
+- `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`
+- `EmptyState`
+- `Tabs`, `TabList`, `TabPanel`, `Tab`
 
-These are NOT in the base library - build with Tailwind:
+### Shared Assets
+- `BackgroundPattern`
+- `Illustration`
+
+## Custom Components (Build with Tailwind)
+
+These patterns are NOT in the library - compose from primitives or build with Tailwind:
 - Sidebar navigation
-- Page headers
-- Nav items
-- Account cards
-- Custom cards
+- Page headers / Nav items
+- Cards (account, pricing, custom)
+- Tables (use HTML + Tailwind)
+- Modals (use React Aria directly)
 
 ---
 
@@ -313,8 +234,6 @@ import { ArrowRight, Check, X, Plus, Search } from '@untitledui/icons';
 - `arrow-right` → `ArrowRight`
 - `check-circle` → `CheckCircle`
 - `user-plus-01` → `UserPlus01`
-
-See `docs/icon-mapping.json` for full mapping.
 
 ---
 
@@ -338,19 +257,11 @@ See `docs/icon-mapping.json` for full mapping.
 For detailed component APIs (props, Figma-to-React mappings), see:
 `.cursor/rules/components/[component-name].mdc`
 
-Available component docs:
-- `components/button.mdc` - Button props, hierarchy → color mapping
-- `components/input.mdc` - Input props, validation states
-- `components/badge.mdc` - Badge variants (dot, icon, image, etc.)
-- `components/avatar.mdc` - Avatar props, fallbacks, status
-- `components/checkbox.mdc` - Checkbox props, indeterminate state
-- `components/radio-group.mdc` - RadioGroup types and props
-- `components/toggle.mdc` - Toggle props
-- `components/modal.mdc` - Modal composition pattern
-- `components/alert.mdc` - Alert variants, dismissible
-
-For icon name mappings, see:
-- `docs/icon-mapping.json`
+Available docs:
+- `button.mdc`, `input.mdc`, `badge.mdc`, `avatar.mdc`
+- `checkbox.mdc`, `radio-group.mdc`, `toggle.mdc`
+- `modal.mdc`, `alert.mdc`, `dropdown.mdc`, `tag.mdc`
+- `button-group.mdc`
 
 ---
 
@@ -362,55 +273,13 @@ For icon name mappings, see:
 components/
 ├── untitled-ui/          # PURE - CLI-installed, never manually edit
 │   ├── base/             # Primitive components
-│   │   ├── button.tsx              # Single-file component (no directory)
-│   │   ├── checkbox.tsx            # Single-file component
-│   │   ├── tooltip.tsx             # Single-file component
-│   │   ├── featured-icon.tsx       # Single-file component
-│   │   ├── button-group.tsx        # Single-file component
-│   │   ├── input/                  # Multi-file component (has directory)
-│   │   │   ├── input.tsx
-│   │   │   ├── label.tsx
-│   │   │   └── hint-text.tsx
-│   │   ├── radio-groups/           # Multi-file component
-│   │   │   ├── radio-group-radio-button.tsx
-│   │   │   └── ...
-│   │   └── avatar/                 # Multi-file component
-│   │       ├── avatar.tsx
-│   │       └── base-components/
-│   ├── application/      # App UI components (Tabs, Breadcrumbs, Table, Modal, etc.)
-│   ├── marketing/        # Marketing page components (Hero, Pricing, Footer, etc.)
+│   ├── application/      # App UI components
+│   ├── shared-assets/    # Patterns, illustrations
 │   └── index.ts          # Re-exports all components
 │
 └── app/                  # CUSTOM - app-specific components
-    ├── index.ts          # Re-exports
-    └── [component].tsx   # Your components
+    └── [component].tsx   # Your composed/custom components
 ```
-
-## File Structure Rules
-
-**IMPORTANT:** When installing or creating components:
-
-| Scenario | File Structure | Example |
-|----------|----------------|---------|
-| Single file component | `base/[component].tsx` | `base/button.tsx` |
-| Multi-file component | `base/[component]/` | `base/input/input.tsx` |
-
-- **Single file** = No subdirectory needed, place directly in `base/`
-- **Multiple files** = Create a directory to contain related files
-
-## Untitled UI Component Types
-
-The three directories match Untitled UI's React component organization:
-
-| Directory | Description |
-|-----------|-------------|
-| `base/` | Foundational UI primitives (buttons, inputs, badges, etc.) |
-| `application/` | Complex app/dashboard UI (tables, navigation, etc.) |
-| `marketing/` | Landing page sections (hero, pricing, footer, etc.) |
-
-**Note:** The CLI determines which directory a component belongs to. Trust the CLI's categorization rather than manually specifying types.
-
-The Figma "Foundations" file contains design tokens (Colors, Typography, Spacing) which are handled in `theme.css`, not as React components.
 
 ## Rules
 
@@ -421,13 +290,17 @@ The Figma "Foundations" file contains design tokens (Colors, Typography, Spacing
 | Modifying a component | `app/` | Copy from `untitled-ui/`, rename, add `@forked-from` |
 | Building from scratch | `app/` | Build with Tailwind, may use `untitled-ui/` primitives |
 
-## Why This Matters
+## Import Patterns
 
-- **`untitled-ui/`** can be updated via CLI without breaking your code
-- **`app/`** is yours to customize freely
-- Clear separation between library code and app code
+```tsx
+// Pure components - import from untitled-ui
+import { Button, Input, Select, Dropdown } from '@/components/untitled-ui';
 
-## Composition Example (Preferred)
+// Custom components - import from app
+import { PricingCard, SidebarNav } from '@/components/app';
+```
+
+## Composition Example
 
 ```tsx
 // components/app/pricing-card.tsx
@@ -444,29 +317,4 @@ export function PricingCard({ plan, price, onSelect }) {
     </div>
   );
 }
-```
-
-## Fork Example (When Necessary)
-
-```tsx
-// components/app/button-with-tooltip.tsx
-/**
- * @forked-from untitled-ui/base/buttons/button.tsx
- * @reason Need integrated tooltip behavior not achievable via composition
- * @date 2024-12-26
- */
-
-export function ButtonWithTooltip({ tooltip, children, ...props }) {
-  // Modified implementation
-}
-```
-
-## Import Patterns
-
-```tsx
-// Pure components - import from untitled-ui
-import { Button, Badge, Avatar } from '@/components/untitled-ui';
-
-// Custom components - import from app
-import { PricingCard, SidebarNav } from '@/components/app';
 ```
