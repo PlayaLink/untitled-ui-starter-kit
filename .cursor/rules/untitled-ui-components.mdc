@@ -26,12 +26,77 @@ Use the MCP tool `get_figma_data` with:
 - **fileKey**: Extract from URL (e.g., `figma.com/design/{fileKey}/...`)
 - **nodeId**: Extract from URL param `node-id` (convert `1176-99947` → `1176:99947`)
 
-## Step 2: Build the Code
+## Step 2: Identify Components
 
-1. Identify which Untitled UI components match the Figma design
-2. Import from `@/components/untitled-ui`
-3. Build custom/composed components in `components/app/`
-4. Follow design tokens from `/theme.css`
+Parse the Figma data and categorize all `type: INSTANCE` nodes:
+
+| Category | How to Identify | Action |
+|----------|-----------------|--------|
+| Available in CLI | Matches known component (Button, Badge, etc.) | Import from `@/components/untitled-ui` |
+| Internal Figma (`_` prefix) | Name starts with `_` (e.g., `_Nav item base`) | Must build in `components/app/` |
+| Custom/app-specific | No CLI equivalent exists | Must build in `components/app/` |
+
+## Step 3: Request Master Component URLs
+
+For components that need to be built, **ask the user for master component URLs**:
+
+> I found these components that need to be built:
+>
+> | Component | Usage Count |
+> |-----------|-------------|
+> | `_Nav item base` | 9× |
+> | `_Nav account card` | 1× |
+> | `Company logo` | 1× |
+>
+> Please provide the Figma URLs to where each master component is defined.
+> Format: `https://www.figma.com/design/{fileKey}/?node-id={componentSetId}`
+>
+> This will give me access to all variants and properties for complete implementations.
+
+**Why master URLs?** Instance data only shows the *used* configuration. Master components show ALL variants, boolean toggles, and instance swap slots.
+
+## Step 4: Fetch Master Component Data
+
+Use `get_figma_data` with each user-provided URL to retrieve:
+- All variant combinations (e.g., `Current=True/False`, `State=Default/Hover/Active`)
+- All boolean properties (show/hide toggles like `Icon leading`, `Badge`, `Dot`)
+- All instance swap slots (e.g., `Icon swap` for custom icons)
+- Default values for each property
+
+## Step 5: Build Components
+
+Create components in `components/app/` with:
+- Props derived from Figma variants/properties
+- `@figma` annotation linking to master component URL (user-provided)
+- `@figma-captured` timestamp (for detecting stale links if Figma reorganizes)
+- Complete TypeScript interface matching all Figma options
+
+### Component JSDoc Format
+
+```tsx
+/**
+ * NavItem - Navigation item wrapper
+ *
+ * @figma https://www.figma.com/design/XXX/?node-id=2:9020
+ * @figma-captured 2025-12-26
+ * Master component: _Nav item base
+ *
+ * Figma Properties → React Props:
+ * - Current (variant) → isCurrent: boolean
+ * - State (variant) → CSS handles (hover/focus)
+ * - Icon leading (boolean) → iconLeading?: FC
+ * - Icon swap (instance) → iconLeading value
+ * - Icon trailing (boolean) → iconTrailing?: FC
+ * - Badge (boolean) → badge?: ReactNode
+ * - Dot (boolean) → dot?: boolean
+ */
+```
+
+## Step 6: Use Components
+
+1. Import available components from `@/components/untitled-ui`
+2. Import custom components from `@/components/app`
+3. Follow design tokens from `/theme.css`
 
 **All base and application components are pre-installed.** Just import and use them.
 

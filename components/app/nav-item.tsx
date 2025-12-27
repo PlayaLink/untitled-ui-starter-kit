@@ -7,16 +7,20 @@ import { cx } from "@/utils/cx";
 /**
  * NavItem - Navigation item wrapper
  *
- * @figma https://www.figma.com/design/fGCyesc62FiaKpZszfOW2J/?node-id=2:9020
- * Maps to Figma component: _Nav item base (componentSetId: 2:9020)
+ * @figma https://www.figma.com/design/BKdSTgTBkVSNMbQ9LipOBb/?node-id=18491:17895
+ * @figma-captured 2025-12-26
+ * Master component: _Nav item base (from APPLICATION COMPONENTS)
  *
- * Properties mapped:
- * - Current → isCurrent prop (controls active styling)
- * - State → handled by CSS (hover, focus)
- * - Icon leading → iconLeading prop
- * - Icon trailing → iconTrailing prop
- * - Badge → badge prop (renders after label)
- * - Dot → dot prop (renders notification dot)
+ * Figma Variants:
+ * - Current: True | False → isCurrent: boolean
+ * - State: Default | Hover | Focused → CSS handles automatically
+ *
+ * Figma Structure → React Props:
+ * - _Dot (nested) → dot?: boolean
+ * - Icon (IMAGE-SVG) → iconLeading?: FC
+ * - Text → label: string
+ * - Badge (instance) → badge?: ReactNode
+ * - chevron-down → iconTrailing?: FC
  */
 
 interface NavItemProps {

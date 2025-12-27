@@ -7,17 +7,19 @@ import { cx } from "@/utils/cx";
 /**
  * SectionHeader - Section header with tabs and actions
  *
- * @figma https://www.figma.com/design/fGCyesc62FiaKpZszfOW2J/?node-id=67:4471
- * Maps to Figma component: Section header (componentSetId: 67:4471)
+ * @figma https://www.figma.com/design/BKdSTgTBkVSNMbQ9LipOBb/?node-id=18491:11488
+ * @figma-captured 2025-12-26
+ * Master component: Section header (from APPLICATION COMPONENTS)
  *
- * Properties mapped:
- * - Tabs → showTabs prop (defaults to true)
- * - Type → tabType prop (buttons, underline)
- * - Breakpoint → responsive via Tailwind
+ * Figma Variants:
+ * - Tabs: True | False → tabs prop presence
+ * - Type: Buttons → tabType: "button-brand" | "button-gray" | "button-border" | "underline"
+ * - Breakpoint: Desktop | Mobile → responsive via Tailwind
  *
- * Structure:
- * - Horizontal tabs (left)
- * - Actions (right)
+ * Figma Structure → React Props:
+ * - Horizontal tabs → tabs: SectionTab[], tabType, tabSize
+ * - Actions → actions?: ReactNode
+ * - Divider → rendered automatically (not in current impl)
  */
 
 export interface SectionTab {

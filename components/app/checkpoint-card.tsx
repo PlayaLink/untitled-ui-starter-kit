@@ -8,20 +8,22 @@ import { cx } from "@/utils/cx";
 /**
  * CheckpointCard - Card for displaying inspection checkpoints
  *
- * @figma https://www.figma.com/design/fGCyesc62FiaKpZszfOW2J/?node-id=36:24564
- * Maps to Figma component: Checkpoint Card (componentSetId: 36:24564)
+ * @figma https://www.figma.com/design/bF7Z2UGW0rx48wlc3r30tO/?node-id=17503:29330
+ * @figma-captured 2025-12-26
+ * Master component: Checkpoint Card (from MARKETING WEBSITE COMPONENTS)
  *
- * Properties mapped:
- * - Type → Card (default)
- * - Orientation → orientation prop (horizontal/vertical)
- * - Breakpoint → responsive via Tailwind
+ * Figma Variants:
+ * - Type: Card | Add new → type: "card" | "add-new"
+ * - Orientation: Vertical | Horizontal → orientation: "horizontal" | "vertical"
+ * - Breakpoint: Desktop | Mobile → responsive via Tailwind
  *
- * Structure:
- * - Image/thumbnail
- * - Title
- * - Description/supporting text
- * - Status badges
- * - Actions menu
+ * Figma Structure → React Props:
+ * - Image → imageSrc?: string, imageAlt?: string
+ * - Heading → title: string
+ * - Supporting text → description?: string
+ * - Categories (Badge instances) → statusBadge?: ReactNode
+ * - dots-horizontal icon → actions?: CheckpointCardAction[]
+ * - Toggle (in horizontal) → toggle controls (not implemented)
  */
 
 interface CheckpointCardAction {

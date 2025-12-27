@@ -9,19 +9,21 @@ import { NavItem } from "./nav-item";
 /**
  * SidebarNav - Sidebar navigation component
  *
- * @figma https://www.figma.com/design/fGCyesc62FiaKpZszfOW2J/?node-id=70:3272
- * Maps to Figma component: Sidebar navigation (componentSetId: 70:3272)
+ * @figma https://www.figma.com/design/BKdSTgTBkVSNMbQ9LipOBb/?node-id=18491:17471
+ * @figma-captured 2025-12-26
+ * Master component: Sidebar navigation (from APPLICATION COMPONENTS)
  *
- * Properties mapped:
- * - Open → controlled via isOpen prop (for mobile)
- * - Style → Simple style
- * - Breakpoint → responsive via Tailwind
+ * Figma Variants:
+ * - Open: True | False → isOpen: boolean (for mobile)
+ * - Style: Simple → Simple style (fixed)
+ * - Breakpoint: Desktop | Mobile → responsive via Tailwind
  *
- * Structure:
- * - Header (CompanyLogo)
- * - Primary navigation items
- * - Footer navigation items (settings, support, etc.)
- * - Account card
+ * Figma Structure → React Props:
+ * - Company logo → logo prop (CompanyLogo)
+ * - Navigation (_Nav item base) → primaryItems: SidebarNavItem[]
+ * - Footer Navigation → footerItems: SidebarNavItem[]
+ * - _Nav account card → account prop (NavAccountCard)
+ * - _Application nav menu button → mobile hamburger (not implemented)
  */
 
 export interface SidebarNavItem {

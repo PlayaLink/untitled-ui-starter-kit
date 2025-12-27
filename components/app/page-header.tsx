@@ -7,17 +7,20 @@ import { cx } from "@/utils/cx";
 /**
  * PageHeader - Page header with breadcrumbs, title, and actions
  *
- * @figma https://www.figma.com/design/fGCyesc62FiaKpZszfOW2J/?node-id=72:3622
- * Maps to Figma component: Page header (componentSetId: 72:3622)
+ * @figma https://www.figma.com/design/BKdSTgTBkVSNMbQ9LipOBb/?node-id=18491:3385
+ * @figma-captured 2025-12-26
+ * Master component: Page header (from APPLICATION COMPONENTS)
  *
- * Properties mapped:
- * - Style → Banner simple (default)
- * - Breakpoint → responsive via Tailwind
+ * Figma Variants:
+ * - Style: Simple → Simple style (fixed)
+ * - Breakpoint: Desktop | Mobile → responsive via Tailwind
  *
- * Structure:
- * - Breadcrumbs (optional)
- * - Title + supporting text
- * - Actions (buttons)
+ * Figma Structure → React Props:
+ * - Breadcrumbs → breadcrumbs: BreadcrumbItemConfig[]
+ * - Text → title: string
+ * - Supporting text → supportingText?: string
+ * - Actions (buttons) → actions?: ReactNode
+ * - Divider → rendered automatically
  */
 
 export interface BreadcrumbItemConfig {

@@ -8,16 +8,19 @@ import { cx } from "@/utils/cx";
 /**
  * NavAccountCard - User account card for navigation
  *
- * @figma https://www.figma.com/design/fGCyesc62FiaKpZszfOW2J/?node-id=67:4777
- * Maps to Figma component: _Nav account card (componentSetId: 67:4777)
+ * @figma https://www.figma.com/design/BKdSTgTBkVSNMbQ9LipOBb/?node-id=18491:18205
+ * @figma-captured 2025-12-26
+ * Master component: _Nav account card (from APPLICATION COMPONENTS)
  *
- * Properties mapped:
- * - Type → Card (always card style in this implementation)
- * - Open → controlled by Dropdown.Root
+ * Figma Variants:
+ * - Type: Simple | Card → Card style (fixed in this implementation)
+ * - Open: True | False → Dropdown.Root manages state
+ * - Breakpoint: Desktop | Mobile → responsive via Tailwind
  *
  * Nested components:
- * - Avatar (with online indicator)
+ * - Avatar label group (with online indicator)
  * - _Nav account card menu item → Dropdown.Item
+ * - Buttons/Button utility (chevron-selector-vertical)
  */
 
 export interface NavAccountMenuItem {

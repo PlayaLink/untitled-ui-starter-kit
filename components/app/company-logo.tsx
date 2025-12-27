@@ -6,17 +6,18 @@ import { cx } from "@/utils/cx";
 /**
  * CompanyLogo - Company logo display component
  *
- * @figma https://www.figma.com/design/fGCyesc62FiaKpZszfOW2J/?node-id=22:1496
- * Maps to Figma component: Company logo (componentSetId: 22:1496)
+ * @figma https://www.figma.com/design/q1fr2PSnNHSEakZhUDZi6j/?node-id=7531:71186
+ * @figma-captured 2025-12-26
+ * Master component: Company logo (from Untitled UI Design System)
  *
- * Properties mapped:
- * - Company → companyName prop (for text display)
- * - Style → Default style (simplified)
- * - Dark mode → auto via Tailwind dark mode
+ * Figma Variants:
+ * - Company: BenchMarkr | ... → companyName: string
+ * - Style: Default | Badge → size prop (simplified)
+ * - Dark mode: True | False → auto via Tailwind dark mode
  *
- * Structure:
- * - Logomark (SVG or image)
- * - Company name text (optional, via showText prop)
+ * Figma Structure → React Props:
+ * - Logomark (IMAGE-SVG) → logomark?: FC | ReactNode | string
+ * - Text → companyName: string, showText: boolean
  */
 
 interface CompanyLogoProps {
