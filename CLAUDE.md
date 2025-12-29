@@ -8,12 +8,10 @@ All project rules are maintained in `.cursor/rules/`. Read these files for detai
 
 | Rule File | Purpose |
 |-----------|---------|
-| `figma-analysis-workflow.mdc` | **Primary workflow** - Follow this when given Figma URLs |
-| `button-component.mdc` | Figma → React mapping for Button |
-| `radio-group-item-component.mdc` | Figma → React mapping for RadioGroup |
-| `design-tokens.mdc` | Theme tokens and semantic colors |
-| `untitled-ui-components.mdc` | Available components and installation |
-| `figma-integration.mdc` | Figma MCP server usage |
+| `untitled-ui-components.mdc` | **Primary workflow** - Figma analysis, tokens, and component usage |
+| `component-similarity-check.mdc` | Flag unnecessary variation proactively |
+| `components/button.mdc` | Figma → React mapping for Button |
+| `components/radio-group.mdc` | Figma → React mapping for RadioGroup |
 | `mcp-server.mdc` | MCP server configuration |
 
 ## Quick Reference
